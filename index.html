@@ -126,7 +126,7 @@ h1 .accent-line{display:block;background:var(--grad);-webkit-background-clip:tex
 .price-row{display:grid;gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 @media(min-width:860px){.price-row{grid-template-columns:minmax(280px,.9fr) 1.6fr;gap:44px}}
 .price .plabel{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.price .pnum{font-size:clamp(40px,5.6vw,58px);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:8px 0 10px}
+.price .pnum{font-size:clamp(36px,4.9vw,52px);white-space:nowrap;font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:8px 0 10px}
 .price .pnum em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .price small{display:block;font-size:16.5px;color:var(--muted);line-height:1.55}
 .specs{display:grid;grid-template-columns:1fr 1fr}
@@ -144,6 +144,13 @@ h1 .accent-line{display:block;background:var(--grad);-webkit-background-clip:tex
 .fin .flabel{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);width:100%}
 .fin .cuota{font-size:clamp(28px,4vw,38px);font-weight:900;letter-spacing:-.02em}
 .fin .fdetail{color:var(--muted);font-size:17px;flex:1;min-width:min(320px,100%)}
+.usd{font-size:.74em;color:var(--muted);font-weight:600;white-space:nowrap}
+.usd-block{display:block;font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.price .usd-block{font-size:19px;margin:-2px 0 12px}
+.fin .cuota .usd-block{font-size:16px;margin-top:4px}
+.hero-stats .usd-block{color:#b9cbd9;font-size:15px}
+.bar-row .lab b .usd-block{margin-top:3px}
+.result .r .v .usd-block{font-size:16px;margin-top:5px}
 
 /* ---------- panels & statements ---------- */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 28px}
@@ -252,8 +259,8 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="hero-stats">
       <div class="hs"><div class="big"><em>$0</em></div><div class="lbl">De patente en CABA para un 100% eléctrico, sin tope ni plazo</div></div>
-      <div class="hs"><div class="big">$ 51,5 M</div><div class="lbl">El más barato, el BYD. La venta de tu GLC lo cubre entero</div></div>
-      <div class="hs"><div class="big">US$ 37.000</div><div class="lbl">Vale hoy tu GLC 2018 aprox. Cubre gran parte del nuevo</div></div>
+      <div class="hs"><div class="big">$ 51,5 M<span class="usd usd-block">≈ US$ 31.214</span></div><div class="lbl">El más barato, el BYD. La venta de tu GLC lo cubre entero</div></div>
+      <div class="hs"><div class="big">$ 61,1 M<span class="usd usd-block">≈ US$ 37.000</span></div><div class="lbl">Vale hoy tu GLC 2018 aprox. Cubre gran parte del nuevo</div></div>
     </div>
   </div>
 </header>
@@ -267,7 +274,7 @@ html.js .rv.in{opacity:1;transform:none}
 <section id="autos">
   <div class="sec-head"><span class="idx">01</span><span class="rule"></span><span class="idx">La línea</span></div>
   <h2>Los 4 autos</h2>
-  <p class="sub">Tesla, BYD, Volvo y GAC: cuatro marcas, cuatro precios y cuatro formas de encarar el mismo cambio. Los precios son de diciembre 2026.</p>
+  <p class="sub">Tesla, BYD, Volvo y GAC: cuatro marcas, cuatro precios y cuatro formas de encarar el mismo cambio. Los precios son de diciembre 2026, en pesos; en letra más chica va el equivalente en dólares, a $ 1.650 por dólar.</p>
 
   <article class="car rv">
     <figure>
@@ -282,9 +289,9 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="car-body">
       <div class="price-row">
         <div class="price">
-          <div class="plabel">Precio final en Argentina</div>
-          <div class="pnum"><em>US$ 44.590</em></div>
-          <small>La versión Long Range, con más autonomía, cuesta US$ 50.590. Primeras entregas: marzo a abril 2027. Se ve en Unicenter y Alcorta.</small>
+          <div class="plabel">Precio final en pesos</div>
+          <div class="pnum"><em>$ 73.573.500</em></div><span class="usd usd-block">≈ US$ 44.590</span>
+          <small>La versión Long Range, con más autonomía, cuesta $ 83.473.500 <span class="usd">(US$ 50.590)</span>. Primeras entregas: marzo a abril 2027. Se ve en Unicenter y Alcorta.</small>
         </div>
         <div class="specs">
           <div class="spec"><div class="v">466 km</div><div class="k">autonomía declarada (661 km la Long Range)</div></div>
@@ -295,12 +302,12 @@ html.js .rv.in{opacity:1;transform:none}
       </div>
       <div class="verdict">
         <div class="pro"><span class="mark">+</span><p><b>A favor:</b> trae la mejor ayuda de manejo que funciona hoy, se actualiza por internet como un teléfono y tiene un baúl enorme. Es el nivel al que los demás se comparan.</p></div>
-        <div class="con"><span class="mark">−</span><p><b>En contra:</b> todavía no entregaron autos en Argentina, su sistema FSD (US$ 119/mes) no está aprobado, la red de service recién se está armando y casi todo se maneja desde la pantalla, sin palancas. Hay que probarlo.</p></div>
+        <div class="con"><span class="mark">−</span><p><b>En contra:</b> todavía no entregaron autos en Argentina, su sistema FSD ($ 196.350/mes <span class="usd">(US$ 119/mes)</span>) no está aprobado, la red de service recién se está armando y casi todo se maneja desde la pantalla, sin palancas. Hay que probarlo.</p></div>
       </div>
       <div class="fin">
         <div class="flabel">Leasing por empresa (Comafi, estimado)</div>
-        <div class="cuota">≈ $ 2.814.602 / mes</div>
-        <div class="fdetail">36 meses, sin anticipo, tasa publicada del 25% vigente hasta el 31/12/2026. Prendario Santander: $ 2.015.783/mes a 60 meses con anticipo de US$ 13.377.</div>
+        <div class="cuota">≈ $ 2.814.602 / mes<span class="usd usd-block">≈ US$ 1.706 / mes</span></div>
+        <div class="fdetail">36 meses, sin anticipo, tasa publicada del 25% vigente hasta el 31/12/2026. Prendario Santander: $ 2.015.783/mes <span class="usd">(≈ US$ 1.222/mes)</span> a 60 meses con anticipo de $ 22.072.050 <span class="usd">(US$ 13.377)</span>.</div>
       </div>
     </div>
   </article>
@@ -319,8 +326,8 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="price-row">
         <div class="price">
           <div class="plabel">Precio en pesos</div>
-          <div class="pnum"><em>$ 51.503.900</em></div>
-          <small>Hasta el 31/12/2026 (lista de referencia US$ 31.990). Ojo: tiene que ser la GS; la GL, más barata, no trae las ayudas de manejo.</small>
+          <div class="pnum"><em>$ 51.503.900</em></div><span class="usd usd-block">≈ US$ 31.214</span>
+          <small>Hasta el 31/12/2026; lista de referencia $ 52.783.500 <span class="usd">(US$ 31.990)</span>. Ojo: tiene que ser la GS; la GL, más barata, no trae las ayudas de manejo.</small>
         </div>
         <div class="specs">
           <div class="spec"><div class="v">380 km</div><div class="k">autonomía declarada en ciclo NEDC, que exagera: en autopista, las pruebas dan 200 a 250 km</div></div>
@@ -330,13 +337,13 @@ html.js .rv.in{opacity:1;transform:none}
         </div>
       </div>
       <div class="verdict">
-        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> BYD es el mayor fabricante de eléctricos del mundo, con filial propia en Argentina, 19 salones y más de 30 puntos de venta. Cuesta unos US$ 12.600 menos que el Tesla y la venta de tu GLC lo paga entero, con resto.</p></div>
+        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> BYD es el mayor fabricante de eléctricos del mundo, con filial propia en Argentina, 19 salones y más de 30 puntos de venta. Cuesta unos $ 22.069.600 menos <span class="usd">(≈ US$ 13.376)</span> que el Tesla y la venta de tu GLC lo paga entero, con resto.</p></div>
         <div class="con"><span class="mark">−</span><p><b>En contra:</b> el baúl es chico y es el de menor autonomía y carga más lenta (65 kW) de los cuatro. Para ciudad y autopista cercana sobra; para viajes largos hay que planificar paradas.</p></div>
       </div>
       <div class="fin">
         <div class="flabel">Financiación publicada (Santander, BBVA e ICBC)</div>
-        <div class="cuota">Tasa 0% hasta $ 20.000.000</div>
-        <div class="fdetail">En 12 cuotas de $ 1.666.667, y el resto ($ 31.503.900) de contado o con otra línea. También hay UVA + 0% y cuotas fijas al 9,9% o 19% según el plazo.</div>
+        <div class="cuota">Tasa 0% hasta $ 20.000.000<span class="usd usd-block">≈ US$ 12.121</span></div>
+        <div class="fdetail">En 12 cuotas de $ 1.666.667 <span class="usd">(≈ US$ 1.010)</span>, y el resto ($ 31.503.900 <span class="usd">(≈ US$ 19.093)</span>) de contado o con otra línea. También hay UVA + 0% y cuotas fijas al 9,9% o 19% según el plazo.</div>
       </div>
     </div>
   </article>
@@ -354,8 +361,8 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="car-body">
       <div class="price-row">
         <div class="price">
-          <div class="plabel">Precio de lista</div>
-          <div class="pnum"><em>US$ 39.900</em></div>
+          <div class="plabel">Precio de lista en pesos</div>
+          <div class="pnum"><em>$ 65.835.000</em></div><span class="usd usd-block">≈ US$ 39.900</span>
           <small>Válido hasta el 31/12/2026 o hasta agotar stock; no incluye flete, patentamiento ni gastos. Entregas: enero a febrero 2027. Incluye cargador de pared y membresía de carga YPF.</small>
         </div>
         <div class="specs">
@@ -366,13 +373,13 @@ html.js .rv.in{opacity:1;transform:none}
         </div>
       </div>
       <div class="verdict">
-        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> es el que más se parece a seguir en una marca premium como Mercedes: terminación, seguridad Volvo y una ayuda de manejo madura. Bajó un 20% en diciembre y quedó US$ 4.690 por debajo del Tesla.</p></div>
+        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> es el que más se parece a seguir en una marca premium como Mercedes: terminación, seguridad Volvo y una ayuda de manejo madura. Bajó un 20% en diciembre y quedó $ 7.738.500 por debajo <span class="usd">(US$ 4.690)</span> del Tesla.</p></div>
         <div class="con"><span class="mark">−</span><p><b>En contra:</b> el asiento trasero es justo, y casi todo se maneja desde la pantalla central. La garantía del auto es la más corta de los cuatro y el importador no es filial directa.</p></div>
       </div>
       <div class="fin">
         <div class="flabel">Financiación (estimado, no publicado)</div>
-        <div class="cuota">≈ $ 2.568.967 / mes</div>
-        <div class="fdetail">Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 19.750.500 + $ 1.574.110/mes a 60 meses.</div>
+        <div class="cuota">≈ $ 2.568.967 / mes<span class="usd usd-block">≈ US$ 1.557 / mes</span></div>
+        <div class="fdetail">Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 19.750.500 <span class="usd">(≈ US$ 11.970)</span> + $ 1.574.110/mes <span class="usd">(≈ US$ 954/mes)</span> a 60 meses.</div>
       </div>
     </div>
   </article>
@@ -390,9 +397,9 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="car-body">
       <div class="price-row">
         <div class="price">
-          <div class="plabel">Precio con IVA incluido</div>
-          <div class="pnum"><em>US$ 36.990</em></div>
-          <small>Unos $ 61.033.500. Es el más barato con ayuda de manejo completa.</small>
+          <div class="plabel">Precio en pesos, IVA incluido</div>
+          <div class="pnum"><em>$ 61.033.500</em></div><span class="usd usd-block">≈ US$ 36.990</span>
+          <small>Es el más barato con ayuda de manejo completa.</small>
         </div>
         <div class="specs">
           <div class="spec"><div class="v">400 a 420 km</div><div class="k">autonomía real estimada (declara 602 km en ciclo NEDC, que exagera)</div></div>
@@ -402,13 +409,13 @@ html.js .rv.in{opacity:1;transform:none}
         </div>
       </div>
       <div class="verdict">
-        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> ayuda de manejo completa y funcionando hoy, carga rápida de 180 kW, rueda de auxilio de verdad y comandos normales con palancas y botones, por US$ 7.600 menos que el Tesla.</p></div>
+        <div class="pro"><span class="mark">+</span><p><b>A favor:</b> ayuda de manejo completa y funcionando hoy, carga rápida de 180 kW, rueda de auxilio de verdad y comandos normales con palancas y botones, por $ 12.540.000 menos <span class="usd">(US$ 7.600)</span> que el Tesla.</p></div>
         <div class="con"><span class="mark">−</span><p><b>En contra:</b> la marca recién arranca en Argentina (vendió unos 30 eléctricos en 2026), así que no tiene el peso ni la reventa de Tesla, BYD o Volvo. Y el baúl, con asientos rebatidos, carga 978 litros.</p></div>
       </div>
       <div class="fin">
         <div class="flabel">Financiación (estimado, no publicado)</div>
-        <div class="cuota">≈ $ 2.381.065 / mes</div>
-        <div class="fdetail">Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 18.310.050 + $ 1.459.516/mes a 60 meses.</div>
+        <div class="cuota">≈ $ 2.381.065 / mes<span class="usd usd-block">≈ US$ 1.443 / mes</span></div>
+        <div class="fdetail">Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 18.310.050 <span class="usd">(≈ US$ 11.097)</span> + $ 1.459.516/mes <span class="usd">(≈ US$ 885/mes)</span> a 60 meses.</div>
       </div>
     </div>
   </article>
@@ -416,7 +423,7 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="panel rv" style="margin-top:64px">
     <h3>También hay en el mercado</h3>
     <ul class="big">
-      <li><b>Geely EX5 (US$ 34.800):</b> barato, pero una prueba argentina de octubre 2026 encontró que el que se vende acá no trae crucero adaptativo ni centrado de carril, aunque la ficha los promete.</li>
+      <li><b>Geely EX5 ($ 57.420.000 <span class="usd">(US$ 34.800)</span>):</b> barato, pero una prueba argentina de octubre 2026 encontró que el que se vende acá no trae crucero adaptativo ni centrado de carril, aunque la ficha los promete.</li>
       <li><b>Arcfox T5, Skywell ET5 y otras marcas nuevas:</b> precios parecidos al GAC, pero con fichas contradictorias o ventas mínimas.</li>
     </ul>
   </div>
@@ -440,7 +447,7 @@ html.js .rv.in{opacity:1;transform:none}
       </ul></div>
     <div class="panel rv"><h3>Lo que todavía no</h3>
       <ul class="big">
-        <li><b>Tesla FSD:</b> se vende como suscripción de US$ 119/mes, pero todavía no se puede activar en Argentina: falta la aprobación oficial. En 10 años serían US$ 14.280 si lo pagás siempre. Tomalo como un bonus posible, no como motivo de compra.</li>
+        <li><b>Tesla FSD:</b> se vende como suscripción de $ 196.350/mes <span class="usd">(US$ 119/mes)</span>, pero todavía no se puede activar en Argentina: falta la aprobación oficial. En 10 años serían $ 23.562.000 <span class="usd">(US$ 14.280)</span> si lo pagás siempre. Tomalo como un bonus posible, no como motivo de compra.</li>
         <li><b>BYD Yuan Pro GL:</b> ojo con la versión: la GL no trae ninguna ayuda de manejo. Solo la GS.</li>
         <li>Ninguno resuelve solo peajes, motos que se meten, desvíos de obra o líneas borradas. Ahí hay que manejar, y el crucero adaptativo (mantener distancia) es lo más confiable; el centrado de carril, lo más frágil.</li>
       </ul></div>
@@ -453,7 +460,7 @@ html.js .rv.in{opacity:1;transform:none}
   <p class="sub">Se puede, y el leasing existe. Pero hay una letra chica importante que casi nadie cuenta.</p>
   <div class="statement rv">
     <div class="big-line">El beneficio impositivo es casi cero.</div>
-    <p>Para Ganancias e IVA, la ley valúa cualquier auto de pasajeros en $ 20.000 (un tope congelado hace décadas). El crédito de IVA recuperable es de <b>$ 4.200 en total</b> y el ahorro de Ganancias, unos <b>$ 3.920 por año</b>. Si un vendedor te dice "deducís todas las cuotas", eso no aplica a un auto como este, salvo que la empresa se dedique a alquiler, taxis o remises. El leasing sirve por la financiación (100%, sin anticipo), no por los impuestos.</p>
+    <p>Para Ganancias e IVA, la ley valúa cualquier auto de pasajeros en $ 20.000 <span class="usd">(≈ US$ 12)</span> (un tope congelado hace décadas). El crédito de IVA recuperable es de <b>$ 4.200 en total</b> <span class="usd">(≈ US$ 2,5)</span> y el ahorro de Ganancias, unos <b>$ 3.920 por año</b> <span class="usd">(≈ US$ 2,4)</span>. Si un vendedor te dice "deducís todas las cuotas", eso no aplica a un auto como este, salvo que la empresa se dedique a alquiler, taxis o remises. El leasing sirve por la financiación (100%, sin anticipo), no por los impuestos.</p>
   </div>
 
   <div class="config rv" style="margin-top:20px">
@@ -487,8 +494,8 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="panel rv"><h3>Comprar: cuándo conviene</h3>
       <ul class="big">
         <li>Para quedártelo 10 años, comprar suele ganar: es tuyo desde el día uno y no pagás el costo financiero del leasing.</li>
-        <li>La venta de tu GLC (US$ 34.000 a 40.000) paga entero el BYD, casi todo el GAC o el Volvo, y más de tres cuartos del Tesla.</li>
-        <li>El BYD tiene además tasa 0% hasta $ 20.000.000 en 12 meses, la financiación publicada más barata de los cuatro.</li>
+        <li>La venta de tu GLC ($ 56.100.000 a $ 66.000.000 <span class="usd">(US$ 34.000 a 40.000)</span>) paga entero el BYD, casi todo el GAC o el Volvo, y más de tres cuartos del Tesla.</li>
+        <li>El BYD tiene además tasa 0% hasta $ 20.000.000 <span class="usd">(≈ US$ 12.121)</span> en 12 meses, la financiación publicada más barata de los cuatro.</li>
         <li>En todos los casos hay que sumar patentamiento: cerca del 4% del valor en CABA, por única vez.</li>
       </ul></div>
   </div>
@@ -518,14 +525,14 @@ html.js .rv.in{opacity:1;transform:none}
   <h2>Tu Mercedes hoy</h2>
   <p class="sub">Quedarte con la GLC 2018 también es una opción. Esto es lo que cuesta, estimado a 12.000 km por año en CABA:</p>
   <div class="panel rv">
-    <div class="bar-row"><div class="lab"><span class="name">GLC 300: gasto anual total</span><b>$ 8,5 a 11,5 M</b></div><div class="bar bad"><i style="width:100%"></i></div></div>
-    <div class="bar-row"><div class="lab"><span class="name">Eléctrico comparable: gasto anual total</span><b>$ 3,2 a 5,3 M</b></div><div class="bar ev"><i style="width:42%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span class="name">GLC 300: gasto anual total</span><b>$ 8,5 a 11,5 M<span class="usd usd-block">≈ US$ 5.152 a 6.970 / año</span></b></div><div class="bar bad"><i style="width:100%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span class="name">Eléctrico comparable: gasto anual total</span><b>$ 3,2 a 5,3 M<span class="usd usd-block">≈ US$ 1.939 a 3.212 / año</span></b></div><div class="bar ev"><i style="width:42%"></i></div></div>
     <ul class="big" style="margin-top:22px">
-      <li>Nafta premium: unos <b>$ 3,1 millones/año</b>. Cargar en casa: unos <b>$ 450.000/año</b>.</li>
-      <li>Patente CABA de la GLC: <b>$ 2,6 a 3,4 millones/año</b>. Eléctrico: <b>$ 0</b>. En Provincia no hay exención: importa dónde se radica.</li>
+      <li>Nafta premium: unos <b>$ 3,1 millones/año</b> <span class="usd">(≈ US$ 1.879)</span>. Cargar en casa: unos <b>$ 450.000/año</b> <span class="usd">(≈ US$ 273)</span>.</li>
+      <li>Patente CABA de la GLC: <b>$ 2,6 a 3,4 millones/año</b> <span class="usd">(≈ US$ 1.576 a 2.061)</span>. Eléctrico: <b>$ 0</b>. En Provincia no hay exención: importa dónde se radica.</li>
       <li>Seguro todo riesgo parecido en ambos. Mantenimiento: el eléctrico, cerca de un tercio.</li>
-      <li>Un cargador de pared instalado cuesta entre <b>$ 1,2 y 2 millones</b>, por única vez. El Volvo ya lo incluye en el precio.</li>
-      <li>Vender la GLC hoy: <b>US$ 34.000 a 40.000</b> según estado. Eso paga entero el BYD y casi todo el GAC o el Volvo.</li>
+      <li>Un cargador de pared instalado cuesta entre <b>$ 1,2 y 2 millones</b> <span class="usd">(≈ US$ 727 a 1.212)</span>, por única vez. El Volvo ya lo incluye en el precio.</li>
+      <li>Vender la GLC hoy: <b>$ 56.100.000 a $ 66.000.000</b> <span class="usd">(US$ 34.000 a 40.000)</span> según estado. Eso paga entero el BYD y casi todo el GAC o el Volvo.</li>
     </ul>
   </div>
   <p class="note" style="margin-top:16px">A cambio, la GLC ya la conocés. El cambio se justifica por gasto, ayuda de manejo y tranquilidad mecánica.</p>
@@ -552,7 +559,7 @@ html.js .rv.in{opacity:1;transform:none}
 <details>
   <summary>Fuentes y aclaraciones</summary>
   <div class="inner">
-    <p>Precios y datos relevados el 18 y 19 de diciembre de 2026, con tipo de cambio de $ 1.650 por dólar para las conversiones. Las cuotas marcadas como estimadas se calcularon con las tasas publicadas (leasing al 25% a 36 meses; prendario de referencia TNA 32,90%) y no son cotizaciones de banco. Donde las fuentes se contradicen (centrado de carril del BYD, baúl del Volvo, garantía del GAC), la página lo dice y recomienda verificarlo en el auto real o pedirlo por escrito. Los gastos anuales son estimaciones a 12.000 km/año en CABA, en pesos de diciembre 2026.</p>
+    <p>Precios y datos relevados el 18 y 19 de diciembre de 2026, con tipo de cambio de $ 1.650 por dólar para las conversiones: los precios principales están en pesos y el equivalente en dólares va en letra más chica. Las cuotas marcadas como estimadas se calcularon con las tasas publicadas (leasing al 25% a 36 meses; prendario de referencia TNA 32,90%) y no son cotizaciones de banco. Donde las fuentes se contradicen (centrado de carril del BYD, baúl del Volvo, garantía del GAC), la página lo dice y recomienda verificarlo en el auto real o pedirlo por escrito. Los gastos anuales son estimaciones a 12.000 km/año en CABA, en pesos de diciembre 2026.</p>
     <ul class="sources">
       <li>Tesla Model Y, precios y entrega: <a href="https://www.tesla.com/es_ar/modely/design#overview">Tesla Argentina</a> · FSD: <a href="https://www.autodataar.com/nota/tesla-fsd-en-argentina-cuanto-cuesta-y-cuando-llega">AutodataAR</a></li>
       <li>BYD Yuan Pro GS, precio y ficha: <a href="https://autotest.com.ar/noticias/byd-yuan-pro-el-suv-electrico-con-177-cv-que-cuesta-menos-de-50-millones/">Autotest</a> · financiación tasa 0%: <a href="https://motormagazine.com.ar/en-diciembre-byd-ofrece-precios-especiales-en-tres-modelos/">Motor Magazine</a></li>
@@ -591,28 +598,29 @@ html.js .rv.in{opacity:1;transform:none}
   }
 
   var DATA={
-    tesla:{name:'Tesla Model Y Premium',price:'US$ 44.590',
-      leasing:{cuota:'\u2248 $ 2.814.602',anticipo:'$ 0',total:'\u2248 $ 104,1 M con la compra final',note:'Estimado con la l\u00EDnea publicada de Comafi: 36 meses, 100% financiado, tasa 25%, opci\u00F3n de compra de una cuota. La l\u00EDnea vence el 31/12/2026; confirmar moneda, tasa efectiva y gastos por escrito.'},
-      prendario:{cuota:'$ 2.015.783',anticipo:'US$ 13.377',total:'60 cuotas fijas en pesos',note:'Ejemplo publicado de Santander para el Model Y Premium: 30% de anticipo y 60 cuotas (TNA 32,90%).'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 44.590',total:'+ patentamiento \u2248 4%',note:'Precio final en Argentina. La venta de la GLC cubre m\u00E1s de tres cuartos. Entrega estimada marzo a abril 2027.'}},
-    byd:{name:'BYD Yuan Pro GS',price:'$ 51.503.900',
-      leasing:{cuota:'\u2248 $ 2.009.749',anticipo:'$ 0',total:'\u2248 $ 74,4 M con la compra final',note:'Estimado: BYD no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
-      prendario:{cuota:'\u2248 $ 1.231.454',anticipo:'$ 15.451.170',total:'\u2248 $ 89,3 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Ojo: la l\u00EDnea publicada de BYD es mejor para una parte: tasa 0% hasta $ 20.000.000 en 12 cuotas de $ 1.666.667.'},
-      contado:{cuota:'Sin cuota',anticipo:'$ 51.503.900',total:'+ patentamiento \u2248 4%',note:'Precio en pesos hasta el 31/12/2026 (lista de referencia US$ 31.990). La venta de la GLC lo cubre entero y sobra.'}},
-    volvo:{name:'Volvo EX30 Plus',price:'US$ 39.900',
-      leasing:{cuota:'\u2248 $ 2.568.967',anticipo:'$ 0',total:'\u2248 $ 95,1 M con la compra final',note:'Estimado: Volvo no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%), sobre el precio de lista convertido a $ 1.650. Pedir cotizaci\u00F3n real.'},
-      prendario:{cuota:'\u2248 $ 1.574.110',anticipo:'$ 19.750.500',total:'\u2248 $ 114,2 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. El precio de lista no incluye flete, patentamiento ni gastos.'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 39.900',total:'+ flete, patentamiento y gastos',note:'Precio de lista v\u00E1lido hasta el 31/12/2026 o hasta agotar stock. Incluye cargador de pared y membres\u00EDa de carga YPF. Entrega enero a febrero 2027.'}},
-    gac:{name:'GAC Aion V Luxury',price:'US$ 36.990',
-      leasing:{cuota:'\u2248 $ 2.381.065',anticipo:'$ 0',total:'\u2248 $ 88,1 M con la compra final',note:'Estimado: GAC no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
-      prendario:{cuota:'\u2248 $ 1.459.516',anticipo:'$ 18.310.050',total:'\u2248 $ 105,9 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Los concesionarios anuncian hasta 72 cuotas, tasas a consultar.'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 36.990',total:'+ patentamiento \u2248 4%',note:'Precio con IVA incluido (unos $ 61.033.500). La venta de la GLC cubre casi todo el precio.'}}
+    tesla:{name:'Tesla Model Y Premium',price:'$ 73.573.500',priceUsd:'\u2248 US$ 44.590',
+      leasing:{cuota:'\u2248 $ 2.814.602',cuotaUsd:'\u2248 US$ 1.706',anticipo:'$ 0',total:'\u2248 $ 104,1 M con la compra final',totalUsd:'\u2248 US$ 63.091',note:'Estimado con la l\u00EDnea publicada de Comafi: 36 meses, 100% financiado, tasa 25%, opci\u00F3n de compra de una cuota. La l\u00EDnea vence el 31/12/2026; confirmar moneda, tasa efectiva y gastos por escrito.'},
+      prendario:{cuota:'$ 2.015.783',cuotaUsd:'\u2248 US$ 1.222',anticipo:'$ 22.072.050',anticipoUsd:'US$ 13.377',total:'60 cuotas fijas en pesos',note:'Ejemplo publicado de Santander para el Model Y Premium: 30% de anticipo y 60 cuotas (TNA 32,90%).'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 73.573.500',anticipoUsd:'\u2248 US$ 44.590',total:'+ patentamiento \u2248 4%',note:'Precio final en Argentina. La venta de la GLC cubre m\u00E1s de tres cuartos. Entrega estimada marzo a abril 2027.'}},
+    byd:{name:'BYD Yuan Pro GS',price:'$ 51.503.900',priceUsd:'\u2248 US$ 31.214',
+      leasing:{cuota:'\u2248 $ 2.009.749',cuotaUsd:'\u2248 US$ 1.218',anticipo:'$ 0',total:'\u2248 $ 74,4 M con la compra final',totalUsd:'\u2248 US$ 45.091',note:'Estimado: BYD no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
+      prendario:{cuota:'\u2248 $ 1.231.454',cuotaUsd:'\u2248 US$ 746',anticipo:'$ 15.451.170',anticipoUsd:'\u2248 US$ 9.364',total:'\u2248 $ 89,3 M en total',totalUsd:'\u2248 US$ 54.121',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Ojo: la l\u00EDnea publicada de BYD es mejor para una parte: tasa 0% hasta $ 20.000.000 <span class="usd">(\u2248 US$ 12.121)</span> en 12 cuotas de $ 1.666.667 <span class="usd">(\u2248 US$ 1.010)</span>.'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 51.503.900',anticipoUsd:'\u2248 US$ 31.214',total:'+ patentamiento \u2248 4%',note:'Precio en pesos hasta el 31/12/2026; lista de referencia $ 52.783.500 <span class="usd">(US$ 31.990)</span>. La venta de la GLC lo cubre entero y sobra.'}},
+    volvo:{name:'Volvo EX30 Plus',price:'$ 65.835.000',priceUsd:'\u2248 US$ 39.900',
+      leasing:{cuota:'\u2248 $ 2.568.967',cuotaUsd:'\u2248 US$ 1.557',anticipo:'$ 0',total:'\u2248 $ 95,1 M con la compra final',totalUsd:'\u2248 US$ 57.636',note:'Estimado: Volvo no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%), sobre el precio de lista convertido a $ 1.650. Pedir cotizaci\u00F3n real.'},
+      prendario:{cuota:'\u2248 $ 1.574.110',cuotaUsd:'\u2248 US$ 954',anticipo:'$ 19.750.500',anticipoUsd:'\u2248 US$ 11.970',total:'\u2248 $ 114,2 M en total',totalUsd:'\u2248 US$ 69.212',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. El precio de lista no incluye flete, patentamiento ni gastos.'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 65.835.000',anticipoUsd:'\u2248 US$ 39.900',total:'+ flete, patentamiento y gastos',note:'Precio de lista v\u00E1lido hasta el 31/12/2026 o hasta agotar stock. Incluye cargador de pared y membres\u00EDa de carga YPF. Entrega enero a febrero 2027.'}},
+    gac:{name:'GAC Aion V Luxury',price:'$ 61.033.500',priceUsd:'\u2248 US$ 36.990',
+      leasing:{cuota:'\u2248 $ 2.381.065',cuotaUsd:'\u2248 US$ 1.443',anticipo:'$ 0',total:'\u2248 $ 88,1 M con la compra final',totalUsd:'\u2248 US$ 53.394',note:'Estimado: GAC no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
+      prendario:{cuota:'\u2248 $ 1.459.516',cuotaUsd:'\u2248 US$ 885',anticipo:'$ 18.310.050',anticipoUsd:'\u2248 US$ 11.097',total:'\u2248 $ 105,9 M en total',totalUsd:'\u2248 US$ 64.182',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Los concesionarios anuncian hasta 72 cuotas, tasas a consultar.'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 61.033.500',anticipoUsd:'\u2248 US$ 36.990',total:'+ patentamiento \u2248 4%',note:'Precio con IVA incluido. La venta de la GLC cubre casi todo el precio.'}}
   };
   var car='tesla',mode='leasing';
   var result=document.getElementById('result'),note=document.getElementById('resultNote');
+  function usd(v){return v?'<span class="usd usd-block">'+v+'</span>':'';}
   function render(){var d=DATA[car][mode];
-    result.innerHTML='<div class="r"><div class="k">Cuota mensual</div><div class="v">'+d.cuota+'</div></div><div class="r"><div class="k">Anticipo</div><div class="v">'+d.anticipo+'</div></div><div class="r"><div class="k">Total</div><div class="v small">'+d.total+'</div></div>';
-    note.textContent=DATA[car].name+' ('+DATA[car].price+'). '+d.note;}
+    result.innerHTML='<div class="r"><div class="k">Cuota mensual</div><div class="v">'+d.cuota+usd(d.cuotaUsd)+'</div></div><div class="r"><div class="k">Anticipo</div><div class="v">'+d.anticipo+usd(d.anticipoUsd)+'</div></div><div class="r"><div class="k">Total</div><div class="v small">'+d.total+usd(d.totalUsd)+'</div></div>';
+    note.innerHTML=DATA[car].name+' ('+DATA[car].price+' <span class="usd">('+DATA[car].priceUsd+')</span>). '+d.note;}
   function wire(id,attr,set){var el=document.getElementById(id);
     el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
       Array.prototype.forEach.call(el.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
