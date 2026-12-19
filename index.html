@@ -49,9 +49,6 @@ section{margin-top:52px}.sub{color:var(--muted);font-size:20px;margin-bottom:22p
 .con{background:color-mix(in srgb,var(--warn) 14%,var(--card))}.pro b{color:var(--good)}.con b{color:var(--warn)}
 .fin{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;font-size:18px}.fin .cuota{font-size:24px;font-weight:900}
 .tag{display:inline-block;background:var(--chip);color:var(--accent);font-weight:700;border-radius:999px;padding:4px 12px;font-size:15px;margin-bottom:8px}
-.small-cars{display:grid;gap:18px}@media(min-width:760px){.small-cars{grid-template-columns:1fr 1fr}}
-.small{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.small img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.small .b{padding:16px 18px}.small .price{font-size:25px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}.panel+.panel{margin-top:18px}
 .callout{border:2px solid var(--accent);background:var(--chip);border-radius:20px;padding:20px 22px;font-size:21px}
 .callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
@@ -83,7 +80,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">☀️ Claro</button>
   </div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#autos">Los autos</a><a href="#tamano">El tamaño</a><a href="#solo">¿Se maneja solo?</a>
+    <a href="#autos">Los 4 autos</a><a href="#tamano">El tamaño</a><a href="#solo">¿Se maneja solo?</a>
     <a href="#empresa">Por una empresa</a><a href="#diez">10 años</a><a href="#glc">Tu Mercedes hoy</a><a href="#paso">Próximo paso</a>
   </nav>
 </div>
@@ -91,11 +88,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
 <header class="hero"><div class="hero-grid">
   <div>
     <div class="kicker">Hola, Pa · Buenos Aires · Diciembre 2026</div>
-    <h1>¿Cambiar la Mercedes por un eléctrico del mismo tamaño?</h1>
-    <p class="lead">Nada de autos chicos: solo eléctricos del tamaño de tu GLC (4,66 metros) o más grandes, con una única excepción apenas más chica, por 5 cm, que está marcada como tal. Quedan 4 para mirar en serio, con precios reales de diciembre, para que decidas si vale la pena ir a probarlos cuando vuelvas.</p>
+    <h1>Cuatro eléctricos de nivel, sin bajar de categoría</h1>
+    <p class="lead">Quedan 4 opciones para mirar en serio: precio razonable, marca con peso, ayuda para manejar en autopista y respaldo para quedártelo 10 años. Ninguno es más de un 9% más corto que tu GLC, muy lejos del límite del 20-25% que pusimos. El Tesla incluso es más grande que la Mercedes.</p>
     <div class="facts">
       <div class="fact"><div class="big">$0</div><div class="lbl">de patente en CABA para un 100% eléctrico, sin tope ni plazo</div></div>
-      <div class="fact"><div class="big">−$5 a 6 M</div><div class="lbl">por año de gasto vs. la GLC (estimado, 12.000 km/año)</div></div>
+      <div class="fact"><div class="big">$ 51,5 M</div><div class="lbl">el más barato, el BYD. La venta de tu GLC lo cubre entero</div></div>
       <div class="fact"><div class="big">US$ 37.000</div><div class="lbl">vale hoy tu GLC 2018 aprox. Cubre gran parte del nuevo</div></div>
     </div>
   </div>
@@ -104,123 +101,98 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
 
 <section id="autos">
   <h2>Los 4 para mirar en serio</h2>
-  <p class="sub">En este orden, pensando en quedártelo 10 años y en que te ayude a manejar en autopista. Los más chicos que habíamos visto (BYD Yuan Pro, Volvo EX30) quedaron afuera por tamaño. De estos cuatro, tres son más largos que tu GLC y uno, el GAC, es 5 cm más corto: es la excepción, y está señalada.</p>
+  <p class="sub">En este orden: primero la referencia en tamaño y tecnología, después el más barato con marca fuerte, el premium europeo y el grande a buen precio. Los precios son de diciembre 2026.</p>
   <div class="cars">
     <article class="car">
       <figure><img src="img-2.jpg" alt="Tesla Model Y"><span class="rank">1 · El más grande y completo</span></figure>
       <div class="car-body">
         <div><span class="tag">EE.UU. · venta directa, sin concesionarios</span><h3>Tesla Model Y Premium</h3></div>
-        <div class="price">US$ 44.590<small>Precio final en Argentina. La versión Long Range, con más autonomía, cuesta US$ 50.590. Primeras entregas: marzo–abril 2027. Se ve en Unicenter y Alcorta.</small></div>
+        <div class="price">US$ 44.590<small>Precio final en Argentina. La versión Long Range, con más autonomía, cuesta US$ 50.590. Primeras entregas: marzo a abril 2027. Se ve en Unicenter y Alcorta.</small></div>
         <div class="specs">
-          <div class="spec"><div class="v">4,79 m</div><div class="k">13 cm más larga que tu GLC · baúl de 822 litros + 116 adelante</div></div>
+          <div class="spec"><div class="v">4,79 m</div><div class="k">3% más larga que tu GLC · baúl de 822 litros + 116 adelante</div></div>
           <div class="spec"><div class="v">466 km</div><div class="k">autonomía declarada (661 km la Long Range)</div></div>
           <div class="spec"><div class="v">La mejor hoy</div><div class="k">crucero adaptativo + se mantiene en el carril, de serie</div></div>
           <div class="spec"><div class="v">4 años</div><div class="k">garantía del auto · 8 años la batería</div></div>
         </div>
-        <div class="pro"><b>A favor:</b> es el único que le gana a la GLC en tamaño y baúl, y trae la mejor ayuda de manejo que funciona hoy. Si aprueban su sistema FSD, sería el que más ayuda de todos.</div>
-        <div class="con"><b>En contra:</b> todavía no entregaron autos en Argentina, el FSD (US$ 119/mes) no está aprobado, la red de service recién se está armando y casi todo se maneja desde la pantalla, sin palancas. Hay que probarlo.</div>
+        <div class="pro"><b>A favor:</b> es el único que le gana a la GLC en tamaño y baúl, y trae la mejor ayuda de manejo que funciona hoy. Es el nivel al que los demás se comparan.</div>
+        <div class="con"><b>En contra:</b> todavía no entregaron autos en Argentina, su sistema FSD (US$ 119/mes) no está aprobado, la red de service recién se está armando y casi todo se maneja desde la pantalla, sin palancas. Hay que probarlo.</div>
         <div class="fin">Leasing por empresa (Comafi, estimado):<div class="cuota">≈ $ 2.814.602 / mes</div>36 meses, sin anticipo, tasa publicada del 25% vigente hasta el 31/12/2026. Prendario Santander: $ 2.015.783/mes a 60 meses con anticipo de US$ 13.377.</div>
       </div>
     </article>
 
     <article class="car">
-      <figure><img src="img-3.webp" alt="GAC Aion V color champán"><span class="rank">2 · El grande más barato</span></figure>
+      <figure><img src="img-3.jpg" alt="BYD Yuan Pro verde azulado"><span class="rank">2 · El más barato, marca gigante</span></figure>
+      <div class="car-body">
+        <div><span class="tag">China · filial directa de BYD, red en todo el país</span><h3>BYD Yuan Pro GS</h3></div>
+        <div class="price">$ 51.503.900<small>Precio en pesos hasta el 31/12/2026 (lista de referencia US$ 31.990). Ojo: tiene que ser la GS; la GL, más barata, no trae las ayudas de manejo.</small></div>
+        <div class="specs">
+          <div class="spec"><div class="v">4,31 m</div><div class="k">7% más corta que tu GLC · baúl de 265 litros, la mitad que la Mercedes</div></div>
+          <div class="spec"><div class="v">380 km</div><div class="k">autonomía declarada en ciclo NEDC, que exagera: en autopista, las pruebas dan 200 a 250 km</div></div>
+          <div class="spec"><div class="v">Crucero adaptativo</div><div class="k">con frenado y arranque. El centrado de carril hay que verificarlo: las fichas se contradicen</div></div>
+          <div class="spec"><div class="v">6 años</div><div class="k">garantía del auto / 150.000 km · 8 años la batería</div></div>
+        </div>
+        <div class="pro"><b>A favor:</b> BYD es el mayor fabricante de eléctricos del mundo, con filial propia en Argentina, 19 salones y más de 30 puntos de venta. Cuesta unos US$ 12.600 menos que el Tesla y la venta de tu GLC lo paga entero, con resto.</div>
+        <div class="con"><b>En contra:</b> el baúl es chico (265 litros contra 550) y es el de menor autonomía y carga más lenta (65 kW) de los cuatro. Para ciudad y autopista cercana sobra; para viajes largos hay que planificar paradas.</div>
+        <div class="fin">Financiación publicada (Santander, BBVA e ICBC):<div class="cuota">Tasa 0% hasta $ 20.000.000</div>En 12 cuotas de $ 1.666.667, y el resto ($ 31.503.900) de contado o con otra línea. También hay UVA + 0% y cuotas fijas al 9,9% o 19% según el plazo.</div>
+      </div>
+    </article>
+
+    <article class="car">
+      <figure><img src="img-4.jpg" alt="Volvo EX30 celeste"><span class="rank">3 · El premium europeo</span></figure>
+      <div class="car-body">
+        <div><span class="tag">Suecia · importador Eximar</span><h3>Volvo EX30 Plus</h3></div>
+        <div class="price">US$ 39.900<small>Precio de lista válido hasta el 31/12/2026 o hasta agotar stock; no incluye flete, patentamiento ni gastos. Entregas: enero a febrero 2027. Incluye cargador de pared y membresía de carga YPF.</small></div>
+        <div class="specs">
+          <div class="spec"><div class="v">4,23 m</div><div class="k">9% más corta que tu GLC, la más chica de las cuatro · baúl de 400 litros según Volvo Argentina (318 en medición ISO)</div></div>
+          <div class="spec"><div class="v">476 km</div><div class="k">autonomía declarada WLTP, batería de 69 kWh, carga rápida de 153 kW</div></div>
+          <div class="spec"><div class="v">Pilot Assist</div><div class="k">crucero adaptativo + centrado de carril, funcionando hoy</div></div>
+          <div class="spec"><div class="v">3 años</div><div class="k">garantía del auto / 100.000 km · 8 años la batería</div></div>
+        </div>
+        <div class="pro"><b>A favor:</b> es el que más se parece a seguir en una marca premium como Mercedes: terminación, seguridad Volvo y una ayuda de manejo madura. Bajó un 20% en diciembre y quedó US$ 4.690 por debajo del Tesla.</div>
+        <div class="con"><b>En contra:</b> es el más chico por dentro, con el asiento trasero justo, y casi todo se maneja desde la pantalla central. La garantía del auto es la más corta de los cuatro y el importador no es filial directa.</div>
+        <div class="fin">Financiación (estimado, no publicado):<div class="cuota">≈ $ 2.568.967 / mes</div>Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 19.750.500 + $ 1.574.110/mes a 60 meses.</div>
+      </div>
+    </article>
+
+    <article class="car">
+      <figure><img src="img-5.webp" alt="GAC Aion V color champán"><span class="rank">4 · El grande a buen precio</span></figure>
       <div class="car-body">
         <div><span class="tag">China · importador Avantek, 23 concesionarios</span><h3>GAC Aion V Luxury</h3></div>
-        <div class="price">US$ 36.990<small>Precio con IVA incluido (unos $ 61.033.500). Es el más barato de los grandes con ayuda de manejo completa.</small></div>
+        <div class="price">US$ 36.990<small>Precio con IVA incluido (unos $ 61.033.500). Es el más barato de los de tamaño GLC con ayuda de manejo completa.</small></div>
         <div class="specs">
-          <div class="spec"><div class="v">4,61 m</div><div class="k">5 cm más corta que tu GLC · baúl de 427 litros, bastante más chico</div></div>
-          <div class="spec"><div class="v">400–420 km</div><div class="k">autonomía real estimada (declara 602 km en ciclo NEDC, que exagera)</div></div>
+          <div class="spec"><div class="v">4,61 m</div><div class="k">apenas 1% más corta que tu GLC · baúl de 427 litros</div></div>
+          <div class="spec"><div class="v">400 a 420 km</div><div class="k">autonomía real estimada (declara 602 km en ciclo NEDC, que exagera)</div></div>
           <div class="spec"><div class="v">Sí, hoy</div><div class="k">crucero adaptativo + centrado de carril + cámaras 360°</div></div>
-          <div class="spec"><div class="v">8 años</div><div class="k">garantía de batería según la ficha oficial (pedirla por escrito: otras fuentes dicen 5 años para el auto)</div></div>
+        <div class="spec"><div class="v">8 años</div><div class="k">garantía de batería según la ficha oficial (pedirla por escrito: otras fuentes dicen 5 años para el auto)</div></div>
         </div>
-        <div class="pro"><b>A favor:</b> ayuda de manejo completa y funcionando hoy, carga rápida de 180 kW, rueda de auxilio de verdad, comandos normales con palancas y botones, y cuesta US$ 13.600 menos que el Tesla Long Range.</div>
-        <div class="con"><b>En contra:</b> el baúl es un paso atrás claro frente a la GLC (427 litros contra 550, y 978 máximo contra 1.600) y la marca recién arranca en Argentina: vendió unos 30 eléctricos en 2026.</div>
+        <div class="pro"><b>A favor:</b> tamaño casi de GLC, ayuda de manejo completa y funcionando hoy, carga rápida de 180 kW, rueda de auxilio de verdad y comandos normales con palancas y botones, por US$ 7.600 menos que el Tesla.</div>
+        <div class="con"><b>En contra:</b> la marca recién arranca en Argentina (vendió unos 30 eléctricos en 2026), así que no tiene el peso ni la reventa de Tesla, BYD o Volvo. Y el baúl, con asientos rebatidos, carga 978 litros contra 1.600 de tu GLC.</div>
         <div class="fin">Financiación (estimado, no publicado):<div class="cuota">≈ $ 2.381.065 / mes</div>Leasing empresa 36 meses sin anticipo, calculado con la tasa de referencia del Tesla. Prendario estimado: anticipo $ 18.310.050 + $ 1.459.516/mes a 60 meses.</div>
-      </div>
-    </article>
-
-    <article class="car">
-      <figure><img src="img-4.jpg" alt="Toyota bZ4X gris de perfil"><span class="rank">3 · La apuesta segura a 10 años</span></figure>
-      <div class="car-body">
-        <div><span class="tag">Japón · Toyota Argentina, 44 concesionarios</span><h3>Toyota bZ4X 4WD</h3></div>
-        <div class="price">US$ 73.900<small>Unos $ 121.935.000. Llegó una primera tanda chica, de unas 60 unidades.</small></div>
-        <div class="specs">
-          <div class="spec"><div class="v">4,69 m</div><div class="k">apenas más larga que tu GLC · baúl de 452 litros</div></div>
-          <div class="spec"><div class="v">≈480 km</div><div class="k">autonomía según Toyota Argentina (no aclara el ciclo de medición)</div></div>
-          <div class="spec"><div class="v">Ayuda parcial</div><div class="k">crucero adaptativo sí; el carril lo avisa y corrige suave, no centra firme</div></div>
-          <div class="spec"><div class="v">10 años</div><div class="k">garantía hasta 10 años / 200.000 km, batería incluida: la mejor de todas</div></div>
-        </div>
-        <div class="pro"><b>A favor:</b> para quedártelo 10 años es la marca más tranquila: filial propia, red en todo el país, repuestos y una garantía que cubre todo el período.</div>
-        <div class="con"><b>En contra:</b> cuesta el doble que el GAC con una ayuda de carril más débil y un baúl chico. Y es una tanda de prueba de Toyota: si lo discontinúa, los repuestos específicos dependen de la red global (igual, la mejor red de respaldo).</div>
-        <div class="fin">Financiación Toyota:<div class="cuota">UVA + 13,9%</div>Línea UVA hasta 75% a 60 meses. Estimado: anticipo $ 30.483.750 + cuota inicial ≈ $ 2.123.062/mes, ajustable por UVA. Leasing empresa estimado: ≈ $ 4.626.600/mes.</div>
-      </div>
-    </article>
-
-    <article class="car">
-      <figure><img src="img-5.webp" alt="BMW iX3 azul frente a montañas"><span class="rank">4 · El mejor auto, el más caro</span></figure>
-      <div class="car-body">
-        <div><span class="tag">Alemania · BMW Group Argentina (filial directa)</span><h3>BMW iX3 50 xDrive</h3></div>
-        <div class="price">US$ 129.900<small>Unos $ 214.335.000, incluye cargador de pared de 22 kW. Llegó en noviembre 2026; primera tanda de unas 25 unidades.</small></div>
-        <div class="specs">
-          <div class="spec"><div class="v">4,78 m</div><div class="k">12 cm más larga que tu GLC · baúl de 520 litros + 58 adelante</div></div>
-          <div class="spec"><div class="v">679–805 km</div><div class="k">autonomía declarada: la mayor de todas</div></div>
-          <div class="spec"><div class="v">Sí, hoy</div><div class="k">control de distancia + guía de carril y estacionamiento asistido muy bueno</div></div>
-          <div class="spec"><div class="v">3 años</div><div class="k">garantía del auto / 200.000 km · la de la batería no está publicada en Argentina: pedirla por escrito</div></div>
-        </div>
-        <div class="pro"><b>A favor:</b> es el mejor auto de la lista: autonomía enorme, carga rapidísima (hasta 400 kW, aunque hoy ningún cargador público argentino llega a eso) y respaldo directo de BMW.</div>
-        <div class="con"><b>En contra:</b> cuesta 3,5 veces el GAC y casi 3 veces el Tesla. Con esa plata se compra el Tesla y sobra para años de gastos.</div>
-        <div class="fin">Financiación:<div class="cuota">En dólares ≈ 8%</div>Según BMW Argentina hay financiación en dólares cerca del 8% y leasing corporativo 36–48 meses vía Comafi. Estimado en dólares: anticipo US$ 38.970 + US$ 1.844/mes a 60 meses.</div>
-      </div>
-    </article>
-  </div>
-
-  <h3 style="margin-top:40px">Dos más para tener en el radar, con asteriscos</h3>
-  <p class="sub">Baratos y casi del tamaño de tu GLC (el Geely es 4 cm más corto), pero con dudas que hay que despejar en persona antes de entusiasmarse.</p>
-  <div class="small-cars">
-    <article class="small">
-      <img src="img-6.jpg" alt="Arcfox T5 celeste">
-      <div class="b">
-        <h3>Arcfox T5 Pro (BAIC)</h3>
-        <div class="price">≈ US$ 37.500 <small style="font-size:15px;color:var(--muted)">precio a confirmar: hay fuentes de US$ 37.300 a 39.600</small></div>
-        <p>4,69 m, baúl de 400 litros, 405 km de autonomía declarada y, en los papeles, la ayuda de manejo más completa: crucero adaptativo, centrado de carril, asistencia en embotellamientos y cámaras 540°. Garantía de 7 años.</p>
-        <p><b>El asterisco:</b> la carga rápida sería de solo 85 kW según datos de diciembre (antes se hablaba de 160–185 kW) y ni siquiera está confirmado el tipo de enchufe. Hay que ver el auto real y verificarlo antes de comprar.</p>
-      </div>
-    </article>
-    <article class="small">
-      <img src="img-7.jpg" alt="Geely EX5 gris">
-      <div class="b">
-        <h3>Geely EX5 Pro</h3>
-        <div class="price">US$ 34.800</div>
-        <p>4,62 m (4 cm más corto que tu GLC), baúl de 461 litros y 430 km declarados. Tiene promo Santander UVA 0% hasta 24 cuotas. En precio es tentador.</p>
-        <p><b>El problema:</b> la ficha del importador promete crucero adaptativo y centrado de carril, pero una prueba argentina de octubre 2026 encontró que el auto que se vende acá <b>no los trae</b>: solo crucero común. Para lo que buscás, queda afuera salvo que Geely confirme por escrito que el stock actual sí los incluye.</p>
       </div>
     </article>
   </div>
 
   <div class="panel" style="margin-top:18px">
-    <h3>También hay, pero no los recomendamos como primera opción</h3>
+    <h3>Los que quedaron afuera, y por qué</h3>
     <ul class="big">
-      <li><b>Ford Mustang Mach-E GT:</b> $ 108.800.000, 4,74 m y 541 km. Buen auto, pero se vende desde 2023 y hoy casi no se registra ninguno: riesgo de quedar como modelo huérfano. Su manejo sin manos (BlueCruise) no viene en la versión argentina.</li>
-      <li><b>Skywell ET5:</b> US$ 39.000 (otras listas dicen US$ 48.000), 4,72 m. Vende 1 o 2 por mes: el mayor riesgo de quedarse sin respaldo.</li>
-      <li><b>Audi Q6 e-tron y Porsche Macan Electric:</b> desde US$ 128.200 y US$ 141.400. Excelentes y grandes, pero a precio de BMW o más, con ventas mínimas en el país.</li>
-      <li><b>Mercedes EQE SUV:</b> se dejó de comercializar en Argentina; queda solo stock remanente. Dato importante: <b>en 2027 llega una GLC eléctrica oficial</b>. Si no hay apuro, puede valer la pena esperarla y comparar.</li>
-      <li><b>BYD grande 100% eléctrico:</b> hoy no hay. BYD solo vende eléctricos chicos en Argentina (Dolphin Mini y Yuan Pro); los grandes que ofrece son híbridos enchufables, no eléctricos puros.</li>
+      <li><b>Toyota bZ4X (US$ 73.900) y BMW iX3 (US$ 129.900):</b> excelentes y grandes, pero cuestan el doble y el triple que estas opciones. No cierran en precio.</li>
+      <li><b>Geely EX5 (US$ 34.800):</b> barato y casi del tamaño de tu GLC, pero una prueba argentina de octubre 2026 encontró que el que se vende acá no trae crucero adaptativo ni centrado de carril, aunque la ficha los promete.</li>
+      <li><b>Arcfox T5, Skywell ET5 y otras marcas nuevas:</b> precios parecidos al GAC, pero con fichas contradictorias o ventas mínimas. Para 10 años, el riesgo de quedarse sin respaldo es mayor.</li>
+      <li><b>Dato para no apurarse:</b> Mercedes confirmó una <b>GLC eléctrica para Argentina en 2027</b>. Si no hay apuro, puede valer la pena esperarla y comparar.</li>
     </ul>
   </div>
 </section>
 
 <section id="tamano">
   <h2>El tamaño, comparado con tu GLC</h2>
-  <p class="sub">Tu GLC mide 4,66 m y tiene un baúl de 550 litros (1.600 con los asientos rebatidos). Esto es lo que pasa con cada candidato:</p>
+  <p class="sub">Tu GLC mide 4,66 m y tiene un baúl de 550 litros (1.600 con los asientos rebatidos). En largo, ninguno de los cuatro baja más de un 9%:</p>
   <div class="panel">
-    <div class="bar-row"><div class="lab"><span>Tesla Model Y</span><b>4,79 m · baúl 822 L</b></div><div class="bar size top"><i style="width:100%"></i></div></div>
-    <div class="bar-row"><div class="lab"><span>BMW iX3</span><b>4,78 m · baúl 520 L</b></div><div class="bar size"><i style="width:99.8%"></i></div></div>
-    <div class="bar-row"><div class="lab"><span>Toyota bZ4X / Arcfox T5</span><b>4,69 m · baúl 452 / 400 L</b></div><div class="bar size"><i style="width:97.9%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span>Tesla Model Y</span><b>4,79 m (+3%) · baúl 822 L</b></div><div class="bar size top"><i style="width:100%"></i></div></div>
     <div class="bar-row"><div class="lab"><span><b>Tu Mercedes GLC 300</b></span><b>4,66 m · baúl 550 L</b></div><div class="bar size me"><i style="width:97.2%"></i></div></div>
-    <div class="bar-row"><div class="lab"><span>Geely EX5</span><b>4,62 m · baúl 461 L</b></div><div class="bar size"><i style="width:96.3%"></i></div></div>
-    <div class="bar-row"><div class="lab"><span>GAC Aion V</span><b>4,61 m · baúl 427 L</b></div><div class="bar size"><i style="width:96.1%"></i></div></div>
-    <p class="note" style="margin-top:16px">En largo, todos están cerca de la GLC. La diferencia real está en el baúl: solo el Tesla supera a la Mercedes. Los chinos grandes resignan entre 90 y 150 litros de baúl, y el GAC, con los asientos rebatidos, carga 978 litros contra 1.600 de tu GLC. Si solés rebatir asientos para cargar cosas grandes, eso pesa.</p>
+    <div class="bar-row"><div class="lab"><span>GAC Aion V</span><b>4,61 m (−1%) · baúl 427 L</b></div><div class="bar size"><i style="width:96.1%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span>BYD Yuan Pro GS</span><b>4,31 m (−7%) · baúl 265 L</b></div><div class="bar size"><i style="width:89.9%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span>Volvo EX30 Plus</span><b>4,23 m (−9%) · baúl 400 L*</b></div><div class="bar size"><i style="width:88.3%"></i></div></div>
+    <p class="note" style="margin-top:16px">La diferencia real no está en el largo, está en el baúl: solo el Tesla supera a la Mercedes. El BYD tiene la mitad de baúl que tu GLC y el Volvo, según cómo se mida, entre un 27% y un 42% menos. Si solés cargar valijas grandes o rebatir asientos, eso pesa más que los centímetros de largo. *Volvo Argentina anuncia 400 litros; la medición ISO de las fichas da 318.</p>
   </div>
 </section>
 
@@ -232,14 +204,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
     <div class="panel"><h3>Lo que sí ayuda, ya</h3>
       <ul class="big">
         <li><b>Tesla Model Y:</b> la mejor ayuda disponible hoy, incluida de serie, y mejora con actualizaciones por internet.</li>
-        <li><b>GAC Aion V y Arcfox T5:</b> crucero adaptativo con centrado de carril funcionando hoy, con comandos normales. En Panamericana o Acceso Oeste, eso baja mucho el cansancio.</li>
-        <li><b>BMW iX3:</b> guía de carril madura y un estacionamiento asistido especialmente útil en cocheras ajustadas.</li>
-        <li><b>Toyota bZ4X:</b> el crucero adaptativo funciona, pero el carril solo avisa y corrige suave: es la ayuda más débil de los cuatro.</li>
+        <li><b>Volvo EX30 Plus:</b> Pilot Assist, crucero adaptativo con centrado de carril, de lo más maduro del mercado.</li>
+        <li><b>GAC Aion V:</b> crucero adaptativo con centrado de carril funcionando hoy, con comandos normales. En Panamericana o Acceso Oeste, eso baja mucho el cansancio.</li>
+        <li><b>BYD Yuan Pro GS:</b> crucero adaptativo con frenado y arranque confirmado. El centrado de carril aparece en algunas fichas y no en otras: hay que probarlo en el auto real.</li>
       </ul></div>
     <div class="panel"><h3>Lo que todavía no</h3>
       <ul class="big">
         <li><b>Tesla FSD:</b> se vende como suscripción de US$ 119/mes, pero todavía no se puede activar en Argentina: falta la aprobación oficial. En 10 años serían US$ 14.280 si lo pagás siempre. Tomalo como un bonus posible, no como motivo de compra.</li>
-        <li><b>Geely EX5:</b> ojo, el que se vende acá no trae la ayuda de manejo que promete la ficha, según la prueba argentina.</li>
+        <li><b>BYD Yuan Pro GL:</b> ojo con la versión: la GL no trae ninguna ayuda de manejo. Solo la GS.</li>
         <li>Ninguno resuelve solo peajes, motos que se meten, desvíos de obra o líneas borradas. Ahí hay que manejar, y el crucero adaptativo (mantener distancia) es lo más confiable; el centrado de carril, lo más frágil.</li>
       </ul></div>
   </div>
@@ -254,9 +226,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
     <p class="note">Cuotas estimadas con las tasas publicadas en diciembre 2026 (tipo de cambio $ 1.650 por dólar). No son cotizaciones de banco: sirven para comparar.</p>
     <div class="seg" id="carSeg" role="group" aria-label="Elegir auto">
       <button type="button" data-car="tesla" aria-pressed="true">Tesla Model Y</button>
+      <button type="button" data-car="byd" aria-pressed="false">BYD Yuan Pro GS</button>
+      <button type="button" data-car="volvo" aria-pressed="false">Volvo EX30 Plus</button>
       <button type="button" data-car="gac" aria-pressed="false">GAC Aion V</button>
-      <button type="button" data-car="toyota" aria-pressed="false">Toyota bZ4X</button>
-      <button type="button" data-car="bmw" aria-pressed="false">BMW iX3</button>
     </div>
     <div class="seg" id="modeSeg" role="group" aria-label="Elegir forma de compra">
       <button type="button" data-mode="leasing" aria-pressed="true">Leasing empresa 36 meses</button>
@@ -269,7 +241,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
   <div class="grid2" style="margin-top:18px">
     <div class="panel"><h3>Leasing: cuándo conviene</h3>
       <ul class="big">
-        <li>Financia el <b>100%, IVA incluido</b>, sin anticipo. Para Tesla hay línea publicada de Comafi al 25% a 36 meses, vigente hasta el 31/12/2026. Toyota y BMW también ofrecen leasing corporativo.</li>
+        <li>Financia el <b>100%, IVA incluido</b>, sin anticipo. Para Tesla hay línea publicada de Comafi al 25% a 36 meses, vigente hasta el 31/12/2026.</li>
         <li>Al final podés comprarlo por un valor pactado (en el caso Tesla, una cuota más) o devolverlo.</li>
         <li>Conviene si querés cuidar la caja de la empresa o si pensás devolverlo y sacar otro.</li>
         <li>En contra: hasta que lo comprás, el auto es del banco. No lo podés vender.</li>
@@ -277,7 +249,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
     <div class="panel"><h3>Comprar: cuándo conviene</h3>
       <ul class="big">
         <li>Para quedártelo 10 años, comprar suele ganar: es tuyo desde el día uno y no pagás el costo financiero del leasing.</li>
-        <li>La venta de tu GLC (US$ 34.000–40.000) puede ser el anticipo del prendario, o cubrir casi todo un GAC Aion V.</li>
+        <li>La venta de tu GLC (US$ 34.000 a 40.000) paga entero el BYD, casi todo el GAC o el Volvo, y más de tres cuartos del Tesla.</li>
+        <li>El BYD tiene además tasa 0% hasta $ 20.000.000 en 12 meses, la financiación publicada más barata de los cuatro.</li>
         <li>En todos los casos hay que sumar patentamiento: cerca del 4% del valor en CABA, por única vez.</li>
       </ul></div>
   </div>
@@ -287,27 +260,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
 <section id="diez">
   <h2>Pensando en 10 años</h2>
   <p class="sub">Repuestos, service y qué pasa si cambia el gobierno. Acá se separan las marcas.</p>
-  <div class="panel"><h3>Respaldo en Argentina, de mayor a menor</h3>
+  <div class="panel"><h3>Respaldo en Argentina</h3>
     <ul class="big">
-      <li><b>Toyota — el más tranquilo.</b> Filial propia, 44 concesionarios, garantía de 10 años con batería incluida y el mejor sistema de repuestos. La duda es solo si el bZ4X, una tanda chica, se sigue ofreciendo.</li>
-      <li><b>BMW — filial directa y plataforma global.</b> El iX3 es el modelo central de BMW en el mundo, así que repuestos va a haber. En Argentina arranca con unas 25 unidades y la garantía de batería no está publicada.</li>
-      <li><b>Tesla — compromiso fuerte, red en construcción.</b> Filial propia y venta directa, pero el service recién se arma: showrooms en Unicenter y Alcorta y local permanente en Belgrano desde marzo–abril 2027. El riesgo de los primeros años es la capacidad de service, no que la marca desaparezca. Si la política de importación se da vuelta, es de las más expuestas; a favor, se actualiza por internet.</li>
-      <li><b>GAC — importador serio, volumen mínimo.</b> Avantek tiene 23 concesionarios y va a 30, y GAC anunció planta en Brasil, lo que a futuro ayuda con repuestos. Pero vendió unos 30 eléctricos en 2026: para 10 años, depende de que esa planta avance.</li>
-      <li><b>Arcfox/BAIC — importador con trayectoria.</b> Grupo Belcastro maneja marcas premium y BAIC fue la marca china más vendida en 2025, con planta en Brasil en camino. Las fichas técnicas inconsistentes son una señal amarilla.</li>
-      <li><b>Geely — en transición.</b> Desde 2027 lo distribuye Renault, lo que a la larga es una fortaleza, pero el traspaso 2026–2027 es justo cuando un comprador puede quedar en el medio por garantía y repuestos.</li>
+      <li><b>BYD: el más sólido de los chinos.</b> Filial directa, 19 salones y más de 30 puntos de venta, más de 15.000 clientes en poco más de un año y garantía de 6 años. Es la marca eléctrica con más volumen del país, y eso a 10 años significa repuestos y service.</li>
+      <li><b>Tesla: compromiso fuerte, red en construcción.</b> Filial propia y venta directa, pero el service recién se arma: showrooms en Unicenter y Alcorta y local permanente en Belgrano desde marzo a abril 2027. El riesgo de los primeros años es la capacidad de service, no que la marca desaparezca. Si la política de importación se da vuelta, es de las más expuestas; a favor, se actualiza por internet.</li>
+      <li><b>Volvo: marca premium, importador local.</b> Eximar también trae Jaguar y Land Rover, con red premium establecida. La garantía del auto es corta (3 años) y el EX30 se fabrica en China, así que los repuestos dependen de la importación, como en casi todos.</li>
+      <li><b>GAC: importador serio, volumen mínimo.</b> Avantek tiene 23 concesionarios y va a 30, y GAC anunció planta en Brasil, lo que a futuro ayuda con repuestos. Pero vendió unos 30 eléctricos en 2026: para 10 años, depende de que esa planta avance.</li>
     </ul></div>
   <div class="grid2" style="margin-top:18px">
     <div class="panel"><h3>La batería</h3>
       <ul class="big">
-        <li>Toyota garantiza hasta <b>10 años / 200.000 km</b> incluyendo la batería. Tesla y GAC, <b>8 años</b>. Arcfox, 7 años. BMW no publica el plazo de batería en Argentina.</li>
-        <li>La del GAC y el Arcfox es de tipo LFP: dura más y se puede cargar al 100% sin problema.</li>
+        <li>BYD, Tesla, Volvo y GAC garantizan la batería <b>8 años</b>. La del BYD y el GAC es de tipo LFP: dura más y se puede cargar al 100% sin problema.</li>
         <li>Ninguna marca publica cuánto cuesta cambiar la batería en Argentina. Es la gran incógnita de todos los eléctricos, no solo de estos.</li>
       </ul></div>
     <div class="panel"><h3>Un dato para no apurarse</h3>
       <ul class="big">
         <li>Mercedes confirmó una <b>GLC eléctrica para Argentina en 2027</b>, con cupo de importación ya asignado.</li>
         <li>Si la idea es seguir en Mercedes y no hay apuro, esperar a ver su precio puede tener sentido.</li>
-        <li>Mientras tanto, probar el Tesla y el GAC no compromete a nada y da la referencia de manejo y tamaño.</li>
+        <li>Mientras tanto, probar estos cuatro no compromete a nada y da la referencia de manejo y tamaño.</li>
       </ul></div>
   </div>
 </section>
@@ -322,11 +292,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
       <li>Nafta premium: unos <b>$ 3,1 millones/año</b>. Cargar en casa: unos <b>$ 450.000/año</b>.</li>
       <li>Patente CABA de la GLC: <b>$ 2,6 a 3,4 millones/año</b>. Eléctrico: <b>$ 0</b>. En Provincia no hay exención: importa dónde se radica.</li>
       <li>Seguro todo riesgo parecido en ambos. Mantenimiento: el eléctrico, cerca de un tercio.</li>
-      <li>Un cargador de pared instalado cuesta entre <b>$ 1,2 y 2 millones</b>, por única vez. El BMW ya lo incluye en el precio.</li>
-      <li>Vender la GLC hoy: <b>US$ 34.000 a 40.000</b> según estado. Eso paga casi todo un GAC Aion V o más de tres cuartos de un Tesla Model Y.</li>
+      <li>Un cargador de pared instalado cuesta entre <b>$ 1,2 y 2 millones</b>, por única vez. El Volvo ya lo incluye en el precio.</li>
+      <li>Vender la GLC hoy: <b>US$ 34.000 a 40.000</b> según estado. Eso paga entero el BYD y casi todo el GAC o el Volvo.</li>
     </ul>
   </div>
-  <p class="note" style="margin-top:14px">A cambio, la GLC ya la conocés y su baúl es más grande que el de casi todos los eléctricos de su tamaño, salvo el Tesla. El cambio se justifica por gasto, ayuda de manejo y tranquilidad mecánica.</p>
+  <p class="note" style="margin-top:14px">A cambio, la GLC ya la conocés y su baúl es más grande que el de tres de estos cuatro eléctricos. El cambio se justifica por gasto, ayuda de manejo y tranquilidad mecánica.</p>
 </section>
 
 <section id="paso">
@@ -334,27 +304,25 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
   <p class="sub">Nada de esto obliga a comprar. Es solo ir a verlos y probarlos cuando vuelvas a Buenos Aires.</p>
   <div class="panel"><ul class="check">
     <li><b>Probar el Tesla Model Y</b> en Unicenter o Alcorta, en tu recorrido de autopista habitual. Fijate si manejar todo desde la pantalla, sin palancas, te resulta cómodo. Preguntar por escrito cuándo se activa el FSD en Argentina.</li>
-    <li><b>Probar el GAC Aion V</b> y abrir el baúl: es la gran diferencia con tu GLC. Pedir la garantía por escrito (hay versiones de 5 y 8 años).</li>
-    <li><b>Sentarte en la Toyota bZ4X</b> y preguntar si la tanda actual tiene continuidad y qué pasa con repuestos si se discontinúa.</li>
-    <li><b>Si mirás el Arcfox T5</b>, verificar en el auto real la velocidad de carga y el tipo de enchufe antes que cualquier otra cosa.</li>
+    <li><b>Probar el BYD Yuan Pro GS</b> (la GS, no la GL): abrir el baúl, sentarte atrás y verificar en autopista si centra en el carril o solo mantiene la distancia.</li>
+    <li><b>Probar el Volvo EX30 Plus</b> y fijate el espacio trasero y la pantalla central. Confirmar el precio final con patentamiento y gastos incluidos.</li>
+    <li><b>Probar el GAC Aion V</b> y abrir el baúl: es el más parecido a tu GLC en tamaño. Pedir la garantía por escrito (hay versiones de 5 y 8 años).</li>
     <li><b>Pedir cotización escrita</b> de leasing y prendario para la empresa, con cuota, opción de compra y gastos. Sin contar ningún beneficio impositivo.</li>
     <li><b>Hablar con tu contador</b> sobre radicación en CABA y por cuál empresa conviene.</li>
   </ul></div>
-  <div class="callout" style="margin-top:18px">Si tuviera que elegir hoy, del tamaño de tu GLC: <b>el Tesla Model Y</b>. Es el único que supera a la Mercedes en largo y en baúl a la vez, con la mejor ayuda de manejo y un precio razonable para su tamaño. Si querés gastar menos, el <b>GAC Aion V</b>, aceptando un baúl más chico. Y si la prioridad es dormir tranquilo 10 años, la <b>Toyota bZ4X</b>, pagando el doble.</div>
+  <div class="callout" style="margin-top:18px">Si tuviera que elegir hoy: <b>el Tesla Model Y</b>, porque es el único más grande que tu GLC, con la mejor ayuda de manejo y un precio razonable para su tamaño. Si querés gastar lo menos posible sin bajar de nivel, el <b>BYD Yuan Pro GS</b>, aceptando un baúl chico y menos autonomía. El <b>Volvo EX30 Plus</b> es la opción premium, y el <b>GAC Aion V</b>, la de mayor tamaño por la plata, con una marca todavía poco conocida acá.</div>
 </section>
 
 <details>
   <summary>Fuentes y aclaraciones</summary>
   <div class="inner">
-    <p>Precios y datos relevados el 18–19 de diciembre de 2026, con tipo de cambio de $ 1.650 por dólar para las conversiones. Las cuotas marcadas como estimadas se calcularon con las tasas publicadas (leasing Comafi 25% a 36 meses para Tesla; prendario de referencia TNA 32,90% de Santander; UVA + 13,9% de Toyota) y no son cotizaciones de banco. Donde las fuentes se contradicen (garantía del GAC, precio y carga del Arcfox, ayuda de manejo del Geely), la página lo dice y recomienda pedirlo por escrito. Los gastos anuales son estimaciones a 12.000 km/año en CABA, en pesos de diciembre 2026.</p>
+    <p>Precios y datos relevados el 18 y 19 de diciembre de 2026, con tipo de cambio de $ 1.650 por dólar para las conversiones. Las cuotas marcadas como estimadas se calcularon con las tasas publicadas (leasing al 25% a 36 meses; prendario de referencia TNA 32,90%) y no son cotizaciones de banco. Donde las fuentes se contradicen (centrado de carril del BYD, baúl del Volvo, garantía del GAC), la página lo dice y recomienda verificarlo en el auto real o pedirlo por escrito. Los gastos anuales son estimaciones a 12.000 km/año en CABA, en pesos de diciembre 2026.</p>
     <ul class="sources">
       <li>Tesla Model Y, precios y entrega: <a href="https://www.tesla.com/es_ar/modely/design#overview">Tesla Argentina</a> · FSD: <a href="https://www.autodataar.com/nota/tesla-fsd-en-argentina-cuanto-cuesta-y-cuando-llega">AutodataAR</a></li>
+      <li>BYD Yuan Pro GS, precio y ficha: <a href="https://autotest.com.ar/noticias/byd-yuan-pro-el-suv-electrico-con-177-cv-que-cuesta-menos-de-50-millones/">Autotest</a> · financiación tasa 0%: <a href="https://motormagazine.com.ar/en-diciembre-byd-ofrece-precios-especiales-en-tres-modelos/">Motor Magazine</a></li>
+      <li>Volvo EX30 Plus, precio y Pilot Assist: <a href="https://autoblog.com.ar/volvo-bajo-hasta-6-600-dolares-sus-precios-en-argentina/">Autoblog</a> · ficha y garantía: <a href="https://fedebossio.com.ar/modelo/volvo-ex30">Fede Bossio</a></li>
       <li>GAC Aion V: <a href="https://gacmotorargentina.com/modelos/aion-v">GAC Motor Argentina</a></li>
-      <li>Toyota bZ4X: <a href="https://autoblog.com.ar/lanzamiento-toyota-bz4x-2026/">Autoblog</a> · financiación UVA: <a href="https://www.16valvulas.com.ar/mas-opciones-toyota-argentina-lanzo-financiacion-uva-al-139-para-toda-su-gama/">16 Válvulas</a></li>
-      <li>BMW iX3: <a href="https://autoblog.com.ar/lanzamiento-bmw-ix3-2026/">Autoblog</a></li>
-      <li>Arcfox T5: <a href="https://elboxchino.com/modelo/arcfox-t5">El Box Chino</a></li>
-      <li>Geely EX5 y su ayuda de manejo: <a href="https://ex5.geelyargentina.com.ar/">Geely Argentina</a> · prueba: <a href="https://monoblog.com.ar/2026/10/09/geely-ex5-pro-test-argentina-autonomia-real-consumo/">Monoblog</a></li>
-      <li>Ford Mach-E: <a href="https://autoblog.com.ar/critica-mustang-mach-e/">Autoblog</a> · Audi Q6 e-tron: <a href="https://autoblog.com.ar/lanzamiento-audi-q6-e-tron-quattro-2026/">Autoblog</a> · Porsche Macan Electric: <a href="https://www.porsche.com/latin-america-es/_argentina_/models/macan/macan-electric-models/macan-electric/">Porsche Argentina</a></li>
+      <li>Geely EX5 y su ayuda de manejo: <a href="https://monoblog.com.ar/2026/10/09/geely-ex5-pro-test-argentina-autonomia-real-consumo/">Monoblog</a></li>
       <li>Leasing Comafi: <a href="https://www.comafi.com.ar/Trae-tu-PyME-a-Comafi-2648.note.aspx">Banco Comafi</a></li>
       <li>Tope impositivo de $ 20.000: <a href="https://www.iproup.com/finanzas/37322-comprar-auto-a-credito-como-es-el-leasing-y-beneficios">iProUp</a></li>
       <li>Patente $0 en CABA: <a href="https://multabot.com.ar/blog/exenciones-patente-provincia-caba">Multabot</a></li>
@@ -374,19 +342,19 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
     tesla:{name:'Tesla Model Y Premium',price:'US$ 44.590',
       leasing:{cuota:'\u2248 $ 2.814.602',anticipo:'$ 0',total:'\u2248 $ 104,1 M con la compra final',note:'Estimado con la l\u00EDnea publicada de Comafi: 36 meses, 100% financiado, tasa 25%, opci\u00F3n de compra de una cuota. La l\u00EDnea vence el 31/12/2026; confirmar moneda, tasa efectiva y gastos por escrito.'},
       prendario:{cuota:'$ 2.015.783',anticipo:'US$ 13.377',total:'60 cuotas fijas en pesos',note:'Ejemplo publicado de Santander para el Model Y Premium: 30% de anticipo y 60 cuotas (TNA 32,90%).'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 44.590',total:'+ patentamiento \u2248 4%',note:'Precio final en Argentina. La venta de la GLC cubre m\u00E1s de tres cuartos. Entrega estimada marzo\u2013abril 2027.'}},
+      contado:{cuota:'Sin cuota',anticipo:'US$ 44.590',total:'+ patentamiento \u2248 4%',note:'Precio final en Argentina. La venta de la GLC cubre m\u00E1s de tres cuartos. Entrega estimada marzo a abril 2027.'}},
+    byd:{name:'BYD Yuan Pro GS',price:'$ 51.503.900',
+      leasing:{cuota:'\u2248 $ 2.009.749',anticipo:'$ 0',total:'\u2248 $ 74,4 M con la compra final',note:'Estimado: BYD no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
+      prendario:{cuota:'\u2248 $ 1.231.454',anticipo:'$ 15.451.170',total:'\u2248 $ 89,3 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Ojo: la l\u00EDnea publicada de BYD es mejor para una parte: tasa 0% hasta $ 20.000.000 en 12 cuotas de $ 1.666.667.'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 51.503.900',total:'+ patentamiento \u2248 4%',note:'Precio en pesos hasta el 31/12/2026 (lista de referencia US$ 31.990). La venta de la GLC lo cubre entero y sobra.'}},
+    volvo:{name:'Volvo EX30 Plus',price:'US$ 39.900',
+      leasing:{cuota:'\u2248 $ 2.568.967',anticipo:'$ 0',total:'\u2248 $ 95,1 M con la compra final',note:'Estimado: Volvo no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%), sobre el precio de lista convertido a $ 1.650. Pedir cotizaci\u00F3n real.'},
+      prendario:{cuota:'\u2248 $ 1.574.110',anticipo:'$ 19.750.500',total:'\u2248 $ 114,2 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. El precio de lista no incluye flete, patentamiento ni gastos.'},
+      contado:{cuota:'Sin cuota',anticipo:'US$ 39.900',total:'+ flete, patentamiento y gastos',note:'Precio de lista v\u00E1lido hasta el 31/12/2026 o hasta agotar stock. Incluye cargador de pared y membres\u00EDa de carga YPF. Entrega enero a febrero 2027.'}},
     gac:{name:'GAC Aion V Luxury',price:'US$ 36.990',
       leasing:{cuota:'\u2248 $ 2.381.065',anticipo:'$ 0',total:'\u2248 $ 88,1 M con la compra final',note:'Estimado: GAC no publica leasing. Calculado a 36 meses sin anticipo con la tasa de referencia del Tesla (25%). Pedir cotizaci\u00F3n real al banco.'},
       prendario:{cuota:'\u2248 $ 1.459.516',anticipo:'$ 18.310.050',total:'\u2248 $ 105,9 M en total',note:'Estimado: 30% de anticipo y 60 cuotas a la tasa de referencia TNA 32,90%, sin seguro. Los concesionarios anuncian hasta 72 cuotas, tasas a consultar.'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 36.990',total:'+ patentamiento \u2248 4%',note:'Precio con IVA incluido (unos $ 61.033.500). La venta de la GLC cubre casi todo el precio.'}},
-    toyota:{name:'Toyota bZ4X 4WD',price:'US$ 73.900',
-      leasing:{cuota:'\u2248 $ 4.626.600',anticipo:'20% seg\u00FAn ejemplo',total:'36 meses, opci\u00F3n 10%',note:'Estimado con el ejemplo publicado de Toyota CFA (TNA 41,90%, anticipo 20%, opci\u00F3n de compra 10%). Pedir la cotizaci\u00F3n exacta para la empresa.'},
-      prendario:{cuota:'\u2248 $ 2.123.062 inicial',anticipo:'$ 30.483.750',total:'60 cuotas UVA',note:'Estimado con la l\u00EDnea UVA + 13,9% de Toyota (hasta 75% a 60 meses). La cuota se ajusta por UVA: sube con la inflaci\u00F3n.'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 73.900',total:'+ patentamiento \u2248 4%',note:'Unos $ 121.935.000. Primera tanda de unas 60 unidades: confirmar stock.'}},
-    bmw:{name:'BMW iX3 50 xDrive',price:'US$ 129.900',
-      leasing:{cuota:'\u2248 $ 8.361.700',anticipo:'$ 0',total:'36 meses (estimado)',note:'Estimado a la tasa de referencia del 25%. BMW ofrece leasing corporativo 36\u201348 meses v\u00EDa Comafi, tasa no publicada.'},
-      prendario:{cuota:'US$ 1.844',anticipo:'US$ 38.970',total:'\u2248 US$ 149.610 en total',note:'Estimado en d\u00F3lares al 8% anual, seg\u00FAn lo anunciado por BMW Argentina: 30% de anticipo y 60 cuotas.'},
-      contado:{cuota:'Sin cuota',anticipo:'US$ 129.900',total:'+ patentamiento \u2248 4%',note:'Incluye cargador de pared de 22 kW. Unos $ 214.335.000.'}}
+      contado:{cuota:'Sin cuota',anticipo:'US$ 36.990',total:'+ patentamiento \u2248 4%',note:'Precio con IVA incluido (unos $ 61.033.500). La venta de la GLC cubre casi todo el precio.'}}
   };
   var car='tesla',mode='leasing';
   var result=document.getElementById('result'),note=document.getElementById('resultNote');
