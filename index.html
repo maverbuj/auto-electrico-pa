@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>Tu próximo auto eléctrico</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Auto Eléctrico">
+<meta name="theme-color" content="#0a1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<style>
+:root{
+  --bg:#0d141b; --bg2:#131e28; --card:#182633; --card2:#1e3040;
+  --ink:#f2f7fa; --muted:#b8c9d4; --line:#2a3f50;
+  --accent:#2dd4bf; --accent-ink:#06231f; --warn:#fbbf24; --bad:#f87171; --good:#34d399;
+  --chip:#0f2b2a;
+}
+html[data-theme="light"]{
+  --bg:#eef3f6; --bg2:#e2ebf0; --card:#ffffff; --card2:#f4f8fa;
+  --ink:#12222e; --muted:#435c6b; --line:#c9d8e1;
+  --accent:#0d9488; --accent-ink:#ffffff; --warn:#b45309; --bad:#b91c1c; --good:#047857;
+  --chip:#d9f2ec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:19px;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:var(--accent)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.08;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:24px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:22px;color:var(--muted);max-width:44em}
+section{margin-top:52px}
+.sub{color:var(--muted);font-size:20px;margin-bottom:22px;max-width:46em}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.topbar .brand{font-weight:800;font-size:17px;margin-right:auto;white-space:nowrap}
+.theme-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 10px;max-width:1060px;margin:0 auto}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:600;min-height:40px;display:flex;align-items:center}
+
+/* hero */
+.hero{padding-top:34px}
+.kicker{color:var(--accent);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.08em}
+.hero-grid{display:grid;gap:22px}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
+.facts{display:grid;gap:12px;margin-top:24px}
+@media(min-width:700px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.fact .big{font-size:34px;font-weight:900;line-height:1.05;color:var(--accent)}
+.fact .lbl{color:var(--muted);font-size:17px;margin-top:6px}
+
+/* car cards */
+.cars{display:grid;gap:26px}
+@media(min-width:860px){.cars{grid-template-columns:1fr 1fr 1fr}.cars .car:first-child{grid-column:span 1}}
+.car{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.car figure{margin:0;position:relative}
+.car figure img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rank{position:absolute;top:14px;left:14px;background:var(--accent);color:var(--accent-ink);
+  font-weight:900;border-radius:999px;padding:6px 14px;font-size:16px}
+.car-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.price{font-size:32px;font-weight:900;line-height:1.1}
+.price small{display:block;font-size:16px;font-weight:600;color:var(--muted);margin-top:4px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec{background:var(--card2);border-radius:14px;padding:12px 14px}
+.spec .v{font-weight:800;font-size:20px;line-height:1.2}
+.spec .k{color:var(--muted);font-size:15px}
+.pro,.con{border-radius:14px;padding:12px 14px;font-size:18px}
+.pro{background:var(--chip)}
+.con{background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.pro b{color:var(--good)} .con b{color:var(--warn)}
+.fin{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;font-size:18px}
+.fin .cuota{font-size:24px;font-weight:900}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-weight:700;
+  border-radius:999px;padding:4px 12px;font-size:15px;margin-bottom:8px}
+html[data-theme="light"] .tag{color:var(--accent)}
+
+/* small cars */
+.small-cars{display:grid;gap:18px}
+@media(min-width:760px){.small-cars{grid-template-columns:repeat(3,1fr)}}
+.small{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.small img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.small .b{padding:16px 18px}
+.small .price{font-size:25px}
+
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.panel + .panel{margin-top:18px}
+.callout{border:2px solid var(--accent);background:var(--chip);border-radius:20px;padding:20px 22px;font-size:21px}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.grid2{display:grid;gap:18px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+ul.big{margin:0;padding-left:26px}
+ul.big li{margin-bottom:12px}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--line);font-size:20px}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"✓";position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* bars */
+.bar-row{margin:16px 0}
+.bar-row .lab{display:flex;justify-content:space-between;gap:12px;font-size:18px;margin-bottom:6px}
+.bar-row .lab b{white-space:nowrap}
+.bar{height:26px;border-radius:8px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--bad)}
+.bar.ev i{background:var(--accent)}
+
+/* selector */
+.seg{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.seg button{background:var(--card2);color:var(--ink);border:2px solid var(--line);
+  border-radius:999px;padding:10px 20px;font-weight:700;font-size:18px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.result{display:grid;gap:12px;margin-top:18px}
+@media(min-width:700px){.result{grid-template-columns:repeat(3,1fr)}}
+.result .r{background:var(--card2);border-radius:16px;padding:16px}
+.result .r .v{font-size:27px;font-weight:900;line-height:1.15}
+.result .r .k{color:var(--muted);font-size:16px}
+.note{color:var(--muted);font-size:17px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px;margin-top:14px}
+summary{cursor:pointer;font-weight:800;font-size:20px;padding:14px 0;min-height:44px}
+details .inner{padding-bottom:16px}
+
+.sources{font-size:16px;color:var(--muted)}
+.sources li{margin-bottom:8px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">🚗 Tu próximo auto eléctrico</div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">☀️ Claro</button>
+  </div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#autos">Los autos</a>
+    <a href="#solo">¿Se maneja solo?</a>
+    <a href="#empresa">Por una empresa</a>
+    <a href="#diez">10 años</a>
+    <a href="#glc">Tu Mercedes hoy</a>
+    <a href="#paso">Próximo paso</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">Hola, Pa · Buenos Aires · Diciembre 2026</div>
+      <h1>¿Cambiar la Mercedes por un eléctrico?</h1>
+      <p class="lead">Hay 3 opciones serias para mirar, con precios reales de diciembre.
+      La idea es simple: que veas los autos, los números grandes, y decidas si vale
+      la pena ir a probarlos cuando vuelvas.</p>
+      <div class="facts">
+        <div class="fact"><div class="big">$0</div><div class="lbl">de patente en CABA para un 100% eléctrico, sin tope ni plazo</div></div>
+        <div class="fact"><div class="big">−$5 a 6 M</div><div class="lbl">por año de gasto vs. la GLC (estimado, 12.000 km/año)</div></div>
+        <div class="fact"><div class="big">US$ 37.000</div><div class="lbl">vale hoy tu GLC 2018 aprox. Cubre gran parte del nuevo</div></div>
+      </div>
+    </div>
+    <img src="img-1.jpg" alt="BYD Yuan Pro eléctrico color verde azulado, vista de tres cuartos">
+  </div>
+</header>
+
+<section id="autos">
+  <h2>Los 3 para mirar primero</h2>
+  <p class="sub">En este orden, pensando en quedártelo 10 años y en que te ayude a manejar en autopista.</p>
+
+  <div class="cars">
+    <article class="car">
+      <figure><img src="img-2.jpg" alt="BYD Yuan Pro"><span class="rank">1 · El más completo hoy</span></figure>
+      <div class="car-body">
+        <div><span class="tag">China · BYD Argentina (filial directa)</span>
+        <h3>BYD Yuan Pro GS</h3></div>
+        <div class="price">$ 51.503.900<small>Precio de lista diciembre 2026. La versión GL cuesta $ 49.893.900, pero no trae las ayudas de manejo: hay que ir por la GS.</small></div>
+        <div class="specs">
+          <div class="spec"><div class="v">380 km</div><div class="k">autonomía declarada (300–320 reales)</div></div>
+          <div class="spec"><div class="v">Sí, hoy</div><div class="k">crucero adaptativo + se mantiene en el carril</div></div>
+          <div class="spec"><div class="v">6 años</div><div class="k">garantía del auto · 8 años la batería</div></div>
+          <div class="spec"><div class="v">18–25</div><div class="k">concesionarios en el país, y creciendo</div></div>
+        </div>
+        <div class="pro"><b>A favor:</b> es el único que ya se entrega con toda la ayuda de manejo, garantía larga, services baratos y la red más fuerte. Tu GLC cubre casi todo el precio.</div>
+        <div class="con"><b>En contra:</b> es más chico que la Mercedes (baúl de 265 litros) y la autonomía es justa para viajes largos.</div>
+        <div class="fin">Leasing por empresa, estimado:<div class="cuota">≈ $ 2.000.000 / mes</div>36 meses, sin anticipo. A confirmar con el banco.</div>
+      </div>
+    </article>
+
+    <article class="car">
+      <figure><img src="img-3.jpg" alt="Tesla Model Y plateado de perfil"><span class="rank">2 · La apuesta a futuro</span></figure>
+      <div class="car-body">
+        <div><span class="tag">EE.UU. · venta directa, sin concesionarios</span>
+        <h3>Tesla Model Y Premium</h3></div>
+        <div class="price">US$ 44.590<small>Precio final en Argentina. Primeras entregas: marzo–abril 2027. Se ve en Unicenter y Alcorta.</small></div>
+        <div class="specs">
+          <div class="spec"><div class="v">466 km</div><div class="k">autonomía declarada</div></div>
+          <div class="spec"><div class="v">En camino</div><div class="k">manejo asistido FSD: US$ 119/mes, aún sin fecha ni aprobación</div></div>
+          <div class="spec"><div class="v">4 años</div><div class="k">garantía del auto · 8 años la batería</div></div>
+          <div class="spec"><div class="v">1 taller</div><div class="k">service en Munro (desde mar. 2027) + 2 chapistas aprobados</div></div>
+        </div>
+        <div class="pro"><b>A favor:</b> si aprueban su sistema de manejo asistido, sería el que más ayuda de todos. Y es el de mayor autonomía.</div>
+        <div class="con"><b>En contra:</b> hoy es una promesa: todavía no entregaron autos en Argentina, el FSD no está aprobado y la red de service es mínima.</div>
+        <div class="fin">Prendario Santander:<div class="cuota">$ 2.015.783 / mes</div>60 meses, con anticipo de US$ 13.377. Leasing Comafi 36 meses: ≈ $ 2.800.000/mes sin anticipo (estimado).</div>
+      </div>
+    </article>
+
+    <article class="car">
+      <figure><img src="img-4.jpg" alt="Volvo EX30 celeste"><span class="rank">3 · El más parecido a la Mercedes</span></figure>
+      <div class="car-body">
+        <div><span class="tag">Suecia (grupo Geely) · importador Eximar</span>
+        <h3>Volvo EX30 Plus</h3></div>
+        <div class="price">US$ 39.900<small>La versión Core cuesta US$ 33.900, pero no trae Pilot Assist: hay que ir por la Plus. Seña US$ 1.000, entrega ene.–feb. 2027.</small></div>
+        <div class="specs">
+          <div class="spec"><div class="v">476 km</div><div class="k">autonomía declarada (batería grande)</div></div>
+          <div class="spec"><div class="v">Sí, hoy</div><div class="k">Pilot Assist incluido, sin suscripción</div></div>
+          <div class="spec"><div class="v">3 años</div><div class="k">garantía del auto · 8 años la batería</div></div>
+          <div class="spec"><div class="v">4 puntos</div><div class="k">red chica y premium (Ditecar y otros)</div></div>
+        </div>
+        <div class="pro"><b>A favor:</b> la ayuda de manejo más pulida de las que ya funcionan, sin pagar suscripción, y el confort más cercano a tu Mercedes.</div>
+        <div class="con"><b>En contra:</b> red de service chica, garantía corta y repuestos premium. Tuvo un recall de batería en 2026 (50 autos en Argentina).</div>
+        <div class="fin">Financiación:<div class="cuota">A cotizar</div>Incluye cargador de pared. Pedir cuota de prendario y de leasing en Ditecar.</div>
+      </div>
+    </article>
+  </div>
+
+  <h3 style="margin-top:40px">Y tres más, por si querés gastar menos</h3>
+  <p class="sub">Más chicos o con alguna duda. Sirven como referencia de precio.</p>
+  <div class="small-cars">
+    <article class="small">
+      <img src="img-5.jpg" alt="Chevrolet Spark EUV celeste">
+      <div class="b">
+        <h3>Chevrolet Spark EUV</h3>
+        <div class="price">$ 39.818.900</div>
+        <p>360 km de autonomía. Red Chevrolet en todo el país y se empieza a armar en Brasil: repuestos tranquilos. La ayuda de carril es parcial, no centra como los de arriba.</p>
+        <p><b>Promo diciembre:</b> ejemplo 0% a 12 meses, cuota de $ 1.322.205 con anticipo grande. Confirmar vigencia.</p>
+      </div>
+    </article>
+    <article class="small">
+      <img src="img-6.jpg" alt="BYD Dolphin Mini celeste">
+      <div class="b">
+        <h3>BYD Dolphin Mini GS</h3>
+        <div class="price">$ 40.233.900</div>
+        <p>380 km declarados y toda la ayuda de manejo incluida. Es el eléctrico más vendido del país. Pero es un auto de ciudad, de 4 plazas: chico como único auto.</p>
+        <p><b>Ideal</b> como segundo auto, no para reemplazar a la GLC.</p>
+      </div>
+    </article>
+    <article class="small">
+      <img src="img-7.jpg" alt="Geely EX5 gris">
+      <div class="b">
+        <h3>Geely EX5</h3>
+        <div class="price">US$ 34.800 <small style="font-size:15px;color:var(--muted)">referencia</small></div>
+        <p>430 km, buena ayuda de manejo y buen precio en los papeles. Pero vendió apenas 65 unidades y en noviembre se anunció que Renault pasará a distribuir la marca, sin definir qué pasa con la garantía actual.</p>
+        <p><b>Esperar</b> hasta que eso esté por escrito.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="solo">
+  <h2>¿Se maneja solo?</h2>
+  <p class="sub">La respuesta honesta, sin vueltas:</p>
+  <div class="callout warn"><b>Hoy, en Argentina, ningún auto se maneja solo.</b>
+  Todos ayudan: mantienen la velocidad, frenan con el tránsito y te mantienen en el carril.
+  Pero las manos van en el volante y el responsable sos vos. La ley argentina todavía no
+  habilita manejar sin manos en un auto particular.</div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>Lo que sí ayuda, ya</h3>
+      <ul class="big">
+        <li><b>BYD Yuan Pro GS, Volvo EX30 Plus y Dolphin Mini:</b> crucero adaptativo con frenado en embotellamientos + centrado de carril. En Panamericana o Acceso Oeste, eso baja mucho el cansancio.</li>
+        <li>Frenado automático de emergencia, alerta de punto ciego y cámaras 360°: una red de seguridad real.</li>
+        <li>El Spark EUV ayuda menos: corrige si te salís del carril, pero no centra igual.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Lo que todavía no</h3>
+      <ul class="big">
+        <li><b>Tesla FSD:</b> se vende como suscripción de US$ 119/mes y Tesla anunció que "llega pronto" a Argentina, sin fecha y pendiente de aprobación. En 10 años serían US$ 14.280 si lo pagás siempre.</li>
+        <li>Ninguno resuelve solo peajes, motos que se meten, desvíos de obra o líneas borradas. Ahí hay que manejar.</li>
+        <li>Entre 2027 y 2030 lo probable es que la ayuda mejore de a poco. Un salto a "soltá el volante" no es algo para contar al comprar hoy.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">⚠️ Ojo con las versiones: la BYD Yuan Pro <b>GL</b> y la Volvo EX30 <b>Core</b> son las de los precios de vidriera, pero <b>no traen</b> la ayuda de manejo. Las que la traen son la <b>GS</b> y la <b>Plus</b>.</p>
+</section>
+
+<section id="empresa">
+  <h2>Comprarlo por una de tus empresas</h2>
+  <p class="sub">Se puede, y el leasing existe. Pero hay una letra chica importante que casi nadie cuenta.</p>
+
+  <div class="callout"><b>El beneficio impositivo es casi cero.</b> Para Ganancias e IVA, la ley valúa
+  cualquier auto de pasajeros en $ 20.000 (un tope congelado hace décadas). El crédito de IVA
+  recuperable es de <b>$ 4.200 en total</b> y el ahorro de Ganancias, unos <b>$ 3.920 por año</b>.
+  Si un vendedor te dice "deducís todas las cuotas", eso no aplica a un auto como este,
+  salvo que la empresa se dedique a alquiler, taxis o remises.</div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>Probá los números</h3>
+    <p class="note">Cuotas estimadas con las tasas publicadas en diciembre 2026. No son cotizaciones de banco: sirven para comparar.</p>
+    <div class="seg" id="carSeg" role="group" aria-label="Elegir auto">
+      <button type="button" data-car="byd" aria-pressed="true">BYD Yuan Pro GS</button>
+      <button type="button" data-car="tesla" aria-pressed="false">Tesla Model Y</button>
+    </div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Elegir forma de compra">
+      <button type="button" data-mode="leasing36" aria-pressed="true">Leasing 36 meses</button>
+      <button type="button" data-mode="leasing48" aria-pressed="false">Leasing 48 meses</button>
+      <button type="button" data-mode="prendario" aria-pressed="false">Prendario</button>
+      <button type="button" data-mode="contado" aria-pressed="false">Contado</button>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <p class="note" id="resultNote" style="margin-top:14px"></p>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>Leasing: cuándo conviene</h3>
+      <ul class="big">
+        <li>Financia el <b>100%, IVA incluido</b>, sin anticipo. Bancos: Comafi/The Capita (aliado de Tesla, línea de lanzamiento al 25% a 36 meses), BBVA, Galicia y BICE.</li>
+        <li>Al final podés comprarlo por un valor pactado (en general cerca del 5%) o devolverlo.</li>
+        <li>Conviene si querés cuidar la caja de la empresa o si pensás devolverlo y sacar otro.</li>
+        <li>En contra: hasta que lo comprás, el auto es del banco. No lo podés vender.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Comprar: cuándo conviene</h3>
+      <ul class="big">
+        <li>Para quedártelo 10 años, comprar suele ganar: es tuyo desde el día uno y no pagás el costo financiero del leasing.</li>
+        <li>Hay promos 0% a 12 meses (BYD y Chevrolet en diciembre) si ponés un anticipo grande: el total termina igual al precio de contado.</li>
+        <li>La venta de tu GLC (US$ 34.000–40.000) puede ser ese anticipo.</li>
+        <li>En todos los casos hay que sumar patentamiento: cerca del 4% del valor en CABA, por única vez.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Antes de firmar, que tu contador confirme tres cosas: si alguna de tus empresas entra en la excepción (alquiler/taxis/remises), que la radicación en CABA sea la correcta para la cochera real, y cómo se trata el IVA de los gastos. La patente $0 y los peajes de AUSA bonificados hasta agosto 2027 dependen de radicarlo en CABA.</p>
+</section>
+
+<section id="diez">
+  <h2>Pensando en 10 años</h2>
+  <p class="sub">Repuestos, service y qué pasa si cambia el gobierno. Acá se separan las marcas.</p>
+
+  <div class="panel">
+    <h3>Respaldo en Argentina, de mayor a menor</h3>
+    <ul class="big">
+      <li><b>BYD — el más sólido.</b> Filial propia (no un importador chico), ya está entre las 10 marcas más vendidas, 18–25 concesionarios y planta en Brasil que le permite traer autos sin depender del cupo de importación. Si cambia el clima político, es la que mejor parada queda.</li>
+      <li><b>Chevrolet — raíces profundas.</b> GM produce en Argentina hace décadas, red en todo el país y el Spark se empieza a armar en Brasil.</li>
+      <li><b>Volvo — importador serio, red chica.</b> Eximar/Ditecar tiene trayectoria premium, pero hay pocos puntos y el EX30 depende del cupo de importación.</li>
+      <li><b>Tesla — el más expuesto.</b> Llegó de la mano del gobierno actual, no tiene planta en la región y un solo taller. Si la política de importación se da vuelta, es la que más lo sentiría en repuestos y precios. A favor: es una empresa gigante y se actualiza por internet.</li>
+      <li><b>Geely — en transición.</b> Pocas ventas y cambio de distribuidor anunciado sin definir. Para 10 años, hoy es una incógnita.</li>
+    </ul>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <h3>Mantenimiento en 10 años (estimado)</h3>
+      <ul class="big">
+        <li>BYD Yuan Pro: <b>$ 6 a 9 millones</b> en total. Service cada 20.000 km; al lanzamiento costaba $ 150.000.</li>
+        <li>Tesla Model Y: <b>$ 8 a 12 millones</b> (cubiertas más caras; sin contar la suscripción FSD).</li>
+        <li>Volvo EX30: <b>$ 8 a 13 millones</b> (repuestos premium).</li>
+        <li>Tu GLC, de los 9 a los 18 años: <b>$ 18 a 30 millones</b>.</li>
+      </ul>
+      <p class="note">Sin nafta/electricidad, seguro ni patente. Valores en pesos de diciembre 2026.</p>
+    </div>
+    <div class="panel">
+      <h3>La batería</h3>
+      <ul class="big">
+        <li>Todas garantizan la batería <b>8 años</b>. Los años 9 y 10 quedan por tu cuenta.</li>
+        <li>La de BYD es de tipo LFP: dura más y se puede cargar al 100% sin problema.</li>
+        <li>Al año 10, una Yuan Pro rendiría unos 240–270 km reales; un Model Y, 370–420 km.</li>
+        <li>Ninguna marca publica cuánto cuesta cambiar la batería en Argentina. Es la gran incógnita de todos los eléctricos, no solo de estos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="glc">
+  <h2>Tu Mercedes hoy</h2>
+  <p class="sub">Quedarte con la GLC 2018 también es una opción. Esto es lo que cuesta, estimado a 12.000 km por año en CABA:</p>
+  <div class="panel">
+    <div class="bar-row"><div class="lab"><span>GLC 300: gasto anual total</span><b>$ 8,5 a 11,5 M</b></div>
+      <div class="bar"><i style="width:100%"></i></div></div>
+    <div class="bar-row"><div class="lab"><span>Eléctrico comparable: gasto anual total</span><b>$ 3,2 a 5,3 M</b></div>
+      <div class="bar ev"><i style="width:42%"></i></div></div>
+    <ul class="big" style="margin-top:18px">
+      <li>Nafta premium: unos <b>$ 3,1 millones/año</b>. Cargar en casa: unos <b>$ 450.000/año</b>.</li>
+      <li>Patente CABA de la GLC: <b>$ 2,6 a 3,4 millones/año</b>. Eléctrico: <b>$ 0</b>. En Provincia no hay exención: importa dónde se radica.</li>
+      <li>Seguro todo riesgo parecido en ambos. Mantenimiento: el eléctrico, cerca de un tercio.</li>
+      <li>Un cargador de pared instalado cuesta entre <b>$ 1,2 y 2 millones</b>, por única vez.</li>
+      <li>Vender la GLC hoy: <b>US$ 34.000 a 40.000</b> según estado. Eso paga casi toda una Yuan Pro GS o más de la mitad de un Model Y.</li>
+    </ul>
+  </div>
+  <p class="note" style="margin-top:14px">A cambio, la GLC es más grande, más cómoda en ruta larga y ya la conocés. El cambio se justifica por gasto, ayuda de manejo y tranquilidad mecánica, no por tamaño.</p>
+</section>
+
+<section id="paso">
+  <h2>Próximo paso, sin compromiso</h2>
+  <p class="sub">Nada de esto obliga a comprar. Es solo ir a verlos y probarlos cuando vuelvas a Buenos Aires.</p>
+  <div class="panel">
+    <ul class="check">
+      <li><b>Probar la BYD Yuan Pro GS</b> en tu recorrido de autopista habitual. Fijate si el centrado de carril te resulta cómodo o te pelea.</li>
+      <li><b>Sentarte en la Volvo EX30 Plus</b> (Ditecar) y comparar confort y pantalla con la Mercedes.</li>
+      <li><b>Ver el Tesla Model Y</b> en Unicenter o Alcorta y preguntar por escrito: ¿el centrado de carril viene incluido o solo con la suscripción FSD? ¿Cuándo se activa en Argentina?</li>
+      <li><b>Pedir cotización escrita</b> de leasing y prendario para la empresa, con cuota, opción de compra y gastos. Sin contar ningún beneficio impositivo.</li>
+      <li><b>Hablar con tu contador</b> sobre radicación en CABA y por cuál empresa conviene.</li>
+    </ul>
+  </div>
+  <div class="callout" style="margin-top:18px">Si tuviera que elegir hoy para 10 años: <b>la BYD Yuan Pro GS</b>.
+  Es la que ya funciona completa, con mejor respaldo local y menor gasto.
+  El Tesla es la apuesta si su manejo asistido se aprueba; la Volvo, si priorizás confort.</div>
+</section>
+
+<details>
+  <summary>Fuentes y aclaraciones</summary>
+  <div class="inner">
+    <p>Precios y datos relevados el 18–19 de diciembre de 2026. Las cuotas de leasing son
+    estimaciones calculadas con las tasas publicadas (Comafi/The Capita 25% a 36 meses para Tesla;
+    misma tasa de referencia para BYD), financiación del 100% y opción de compra del 5%.
+    No son cotizaciones de banco. Las promos 0% de diciembre hay que confirmarlas en el concesionario.
+    Los gastos anuales son estimaciones a 12.000 km/año en CABA, en pesos de diciembre 2026.</p>
+    <ul class="sources">
+      <li>Precios BYD diciembre 2026: <a href="https://autotest.com.ar/noticias/byd-yuan-pro-el-suv-electrico-con-177-cv-que-cuesta-menos-de-50-millones/">Autotest</a> · <a href="https://eleconomista.com.ar/autos/byd-retoco-sus-precios-algunos-modelos-subieron-otros-bajaron-n100354">El Economista</a></li>
+      <li>Ayudas de manejo Yuan Pro GS: <a href="https://elboxchino.com/modelo/byd-yuan-pro">El Box Chino</a></li>
+      <li>Tesla en Argentina y financiación: <a href="https://eleconomista.com.ar/autos/financiacion-entregas-leasing-test-drive-todo-sobre-llegada-tesla-argentina-n99876">El Economista</a> · FSD: <a href="https://culturageek.com.ar/tesla-fsd-argentina/">Cultura Geek</a></li>
+      <li>Volvo EX30 precios y Pilot Assist: <a href="https://autotest.com.ar/noticias/volvo-ex30-el-suv-100-electrico-ahora-desde-33-900-dolares/">Autotest</a></li>
+      <li>Chevrolet Spark EUV: <a href="https://www.chevrolet.com.ar/autos-electricos/spark-euv">Chevrolet Argentina</a></li>
+      <li>Geely y Renault: <a href="https://elboxchino.com/noticias/renault-argentina-va-a-distribuir-los-autos-electrificados-de-geely-que-se-sabe-y-que-resta-confirmar">El Box Chino</a></li>
+      <li>Leasing empresas: <a href="https://www.bbva.com.ar/empresas/productos/financiacion/leasing-financiero-operativo.html">BBVA</a> · <a href="https://www.bice.com.ar/productos/leasing/leasing-productivo-bienes-nuevos/">BICE</a> · <a href="https://www.galicia.ar/empresas/financiaciones/leasing">Galicia</a></li>
+      <li>Tope impositivo de $ 20.000: <a href="https://www.iproup.com/finanzas/37322-comprar-auto-a-credito-como-es-el-leasing-y-beneficios">iProUp</a></li>
+      <li>Patente $0 en CABA: <a href="https://multabot.com.ar/blog/exenciones-patente-provincia-caba">Multabot</a></li>
+      <li>Valor GLC 2018: <a href="https://dolarauto.com.ar/precio/mercedes-benz-glc/">DolarAuto</a></li>
+    </ul>
+  </div>
+</details>
+
+<footer>
+  Hecho para Pa, diciembre 2026. Precios de diciembre: pueden cambiar.
+  La decisión final, después de probarlos.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn');
+  function sync(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    btn.textContent=dark?'\u2600\uFE0F Claro':'\uD83C\uDF19 Oscuro';
+  }
+  btn.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+    sync();
+  });
+  sync();
+
+  var DATA={
+    byd:{name:'BYD Yuan Pro GS',price:'$ 51.503.900',
+      leasing36:{cuota:'\u2248 $ 2.000.000',anticipo:'$ 0',total:'\u2248 $ 74,6 M con la compra final',
+        note:'Estimado: 36 cuotas sin anticipo, financiación del 100% y opción de compra de unos $ 2.575.195. La cuota real depende del banco y de la empresa.'},
+      leasing48:{cuota:'\u2248 $ 1.765.000',anticipo:'$ 0',total:'\u2248 $ 87,3 M con la compra final',
+        note:'Estimado a 48 meses: cuota más baja, pero se pagan más intereses en total.'},
+      prendario:{cuota:'A cotizar',anticipo:'Desde 20%',total:'Precio + intereses',
+        note:'En diciembre BYD publicó promos 0% a 12 meses y una línea verde hasta 60 meses para la gama. Pedir el ejemplo exacto para la GS en el concesionario.'},
+      contado:{cuota:'Sin cuota',anticipo:'$ 51.503.900',total:'+ patentamiento \u2248 4%',
+        note:'Si vendés la GLC (US$ 34.000\u201340.000), cubre casi todo el precio.'}},
+    tesla:{name:'Tesla Model Y Premium',price:'US$ 44.590',
+      leasing36:{cuota:'\u2248 $ 2.800.000',anticipo:'$ 0',total:'\u2248 $ 104,4 M con la compra final',
+        note:'Estimado con la línea Comafi/The Capita al 25% a 36 meses para empresas. Confirmar moneda, tasa efectiva y gastos por escrito.'},
+      leasing48:{cuota:'\u2248 $ 2.473.000',anticipo:'$ 0',total:'\u2248 $ 122,3 M con la compra final',
+        note:'Estimado a 48 meses con tasa supuesta del 28%: no hay línea publicada a ese plazo.'},
+      prendario:{cuota:'$ 2.015.783',anticipo:'US$ 13.377',total:'60 cuotas (TNA 32,90%)',
+        note:'Ejemplo publicado de Santander para el Model Y Premium: 30% de anticipo y 60 cuotas fijas en pesos.'},
+      contado:{cuota:'Sin cuota',anticipo:'US$ 44.590',total:'+ patentamiento \u2248 4%',
+        note:'Precio final en Argentina. La venta de la GLC cubre más de la mitad.'}}
+  };
+  var car='byd',mode='leasing36';
+  var result=document.getElementById('result'),note=document.getElementById('resultNote');
+  function render(){
+    var d=DATA[car][mode];
+    result.innerHTML=
+      '<div class="r"><div class="k">Cuota mensual</div><div class="v">'+d.cuota+'</div></div>'+
+      '<div class="r"><div class="k">Anticipo</div><div class="v">'+d.anticipo+'</div></div>'+
+      '<div class="r"><div class="k">Total</div><div class="v" style="font-size:21px">'+d.total+'</div></div>';
+    note.textContent=DATA[car].name+' ('+DATA[car].price+'). '+d.note;
+  }
+  function wire(id,attr,set){
+    var el=document.getElementById(id);
+    el.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      Array.prototype.forEach.call(el.querySelectorAll('button'),function(x){
+        x.setAttribute('aria-pressed',x===b?'true':'false');});
+      set(b.getAttribute(attr)); render();
+    });
+  }
+  wire('carSeg','data-car',function(v){car=v;});
+  wire('modeSeg','data-mode',function(v){mode=v;});
+  render();
+})();
+</script>
+</body>
+</html>
